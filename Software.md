@@ -8,11 +8,12 @@
 ### Working with the Robot
 -   [Robot Tutorials](./Robot-Tutorials)
 -   [Segbot Regression Testing](./Segbot-Regression-Testing)
+-   [[Running the Door Visit Demo]]
 
 ### Packages
 -   [Working with Freecad](./Working-with-Freecad)
 -   [DNS Server - smallDNS](./SmallDNS)
--   [CMASS - DNS and Diagnostics Server](./CMASS---DNS-and-Diagnostics-Server)
+-   [CMASS - DNS and Diagnostics Server](./CMASS)
 
 ## Managing Robot Software
 

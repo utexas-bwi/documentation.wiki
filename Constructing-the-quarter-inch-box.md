@@ -1,8 +1,3 @@
----
-title: Constructing the 1 4 inch box
-permalink: /Constructing_the_1/4_inch_box/
----
-
 Required Items
 --------------
 

@@ -20,7 +20,7 @@
 If you are an administrator and you need to make changes to a robot's software setup, here are some guides
 
 -   [[Setting up a turtlebot]]
--   [[Setup a robot laptop from scratch]]
+-   [[Configure a robot from scratch]]
 -   [[Updating wifi information for a robot]]
 -   [[Velodyne VLP-16 LIDAR]]
 

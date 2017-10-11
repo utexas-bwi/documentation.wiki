@@ -1,4 +1,4 @@
- Minimum requirements: *ROS Indigo*, *Ubuntu 14.04 LTS*. You'll also need to ensure that your graphics card supports Gazebo and OpenGL. **Be careful while running these instructions on a machine on which you need/intend to use a different version of ROS or Gazebo**.
+Minimum requirements: *ROS Indigo*, *Ubuntu 14.04 LTS*. You'll also need to ensure that your graphics card supports Gazebo and OpenGL. **Be careful while running these instructions on a machine on which you need/intend to use a different version of ROS or Gazebo**.
 
 ### System Setup
 

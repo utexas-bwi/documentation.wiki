@@ -1,7 +1,7 @@
 1/4"-20
 -------
 
-Note that all the [80/20 Inc](./80/20_Inc) parts that we have in the lab are 1/4"-20 and can be used alongside these components.
+Note that all the [80/20 Inc](./80/20-Inc) parts that we have in the lab are 1/4"-20 and can be used alongside these components.
 
 | Item \# | Name                                                                                                               | Cost (approx) | Quantity in Lab | Purchase Link                                                               | Notes                                                           |
 |---------|:-------------------------------------------------------------------------------------------------------------------|:--------------|:----------------|:----------------------------------------------------------------------------|:----------------------------------------------------------------|

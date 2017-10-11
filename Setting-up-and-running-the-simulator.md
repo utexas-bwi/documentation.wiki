@@ -1,4 +1,4 @@
-This article assumes you already finished the [Installing our code base (FRI)](./Installing_our_code_base_(FRI)) guide. If you have not, please do that now.
+This article assumes you already finished the [Installing our code base (FRI)](./Installing-our-code-base-(FRI)) guide. If you have not, please do that now.
 
 This is a run through the process of setting up and running the robot simulator. This is particularly useful if you want to test your code on a machine other than the robot.
 
@@ -12,7 +12,7 @@ For your computer to run the simulator, it must:
 -   Have Gazebo installed
 -   Download and build the UTexas BWI codebase
 
-All this is covered in the [Installing our code base (FRI)](./Installing_our_code_base_(FRI)) guide
+All this is covered in the [Installing our code base (FRI)](./Installing-our-code-base-(FRI)) guide
 
 Running the Simulator
 ---------------------

@@ -1,4 +1,4 @@
-This tutorial assumes successful completion of the tutorial [Installing our code-base on a machine](./Installing_our_code-base_on_a_machine), and will allow you to download and build the segbot code, as well as teleoperate the robot. To operate the segbot as well as perform autonomous navigation, follow the tutorial [Setting up the Segbot](./Setting_up_the_Segbot).
+This tutorial assumes successful completion of the tutorial [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine), and will allow you to download and build the segbot code, as well as teleoperate the robot. To operate the segbot as well as perform autonomous navigation, follow the tutorial [Setting up the Segbot](./Setting-up-the-Segbot).
 
 Installing the Segbot code
 --------------------------

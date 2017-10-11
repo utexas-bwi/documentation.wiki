@@ -1,4 +1,4 @@
-This page only list Arduino boards and sensors. It is highly likely that you'll need basic [Electrical Components](./Electrical_Components) as well.
+This page only list Arduino boards and sensors. It is highly likely that you'll need basic [Electrical Components](./Electrical-Components) as well.
 
 Arduinos
 --------
@@ -18,8 +18,8 @@ These sensors are designed to be used with an Arduino.
 | Item \# | Name                                                             | Cost (approx) | Quantity in Lab | Purchase Link                                                        | Notes                                                                                                                                                                                                   |
 |---------|:-----------------------------------------------------------------|:--------------|:----------------|:---------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1       | Contact Sensor - Omron Snap Action Switch                        | $1.95         | 20              | [Sparkfun](https://www.sparkfun.com/products/98)                     |                                                                                                                                                                                                         |
-| 2       | Infrared Proximity Sensor Short Range - Sharp GP2D120XJ00F       | $13.95        | 10              | [Sparkfun](https://www.sparkfun.com/products/8959)                   | **Requires separate jumper cable. See [accessories](./{{FULLPAGENAME}}#Low-level_Sensor_Accessories).** Housing recommended for attachment.                                                   |
-| 3       | Infrared Proximity Sensor Long Range - Sharp GP2Y0A02YK0F        | $14.95        | 10              | [Sparkfun](https://www.sparkfun.com/products/8958)                   | **Requires separate jumper cable. See [accessories](./{{FULLPAGENAME}}#Low-level_Sensor_Accessories).**. Housing recommended for attachment. This is the IR sensor used on the segway robots. |
+| 2       | Infrared Proximity Sensor Short Range - Sharp GP2D120XJ00F       | $13.95        | 10              | [Sparkfun](https://www.sparkfun.com/products/8959)                   | **Requires separate jumper cable. See [accessories](./{{FULLPAGENAME}}#Low-level-Sensor-Accessories).** Housing recommended for attachment.                                                   |
+| 3       | Infrared Proximity Sensor Long Range - Sharp GP2Y0A02YK0F        | $14.95        | 10              | [Sparkfun](https://www.sparkfun.com/products/8958)                   | **Requires separate jumper cable. See [accessories](./{{FULLPAGENAME}}#Low-level-Sensor-Accessories).**. Housing recommended for attachment. This is the IR sensor used on the segway robots. |
 | 4       | IMU - 6 Degrees of Freedom ITG3200/ADXL345                       | $64.95        | 2               | [Sparkfun](https://www.sparkfun.com/products/10121)                  |                                                                                                                                                                                                         |
 | 5       | IMU + Digital Compass - 9 Degrees of Freedom - MPU-9150 Breakout | $49.95        | 2               | [Sparkfun](https://www.sparkfun.com/products/11486)                  |                                                                                                                                                                                                         |
 | 6       | Sonar - Ultrasonic Module HC-SR04 Distance Sensor For Arduino    | $5.2          | 10              | [Amazon](http://www.amazon.com/gp/product/B004U8TOE6?tag=utgracs-20) | [Arduino Library](https://code.google.com/p/arduino-new-ping/). Housing recommended for attachment.                                                                                                     |
@@ -35,6 +35,6 @@ Low-level Sensor Accessories
 Sensor Board Assembly
 ---------------------
 
-1.  [Sensor Board Assembly](./Sensor_Board_Assembly)
+1.  [Sensor Board Assembly](./Sensor-Board-Assembly)
 
 

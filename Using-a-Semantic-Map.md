@@ -1,4 +1,4 @@
-We provide a logical navigator node that can navigate to a door, etc. and report its region and navigate to an object. To use this logical navigator node, first obtain a semantic map. If you do not have a semantic map, generate one by following the tutorial: [Generating a Semantic Map](./Generating_a_Semantic_Map).
+We provide a logical navigator node that can navigate to a door, etc. and report its region and navigate to an object. To use this logical navigator node, first obtain a semantic map. If you do not have a semantic map, generate one by following the tutorial: [Generating a Semantic Map](./Generating-a-Semantic-Map).
 
 A semantic map consists of 4 parts:
 

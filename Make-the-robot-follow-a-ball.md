@@ -3,7 +3,7 @@
 Preparing a robot and a desktop machine
 ---------------------------------------
 
-Ensure that you have setup the code on your user account. You may have done this already. Follow the instructions at [Set up your user account](./Set_up_your_user_account)
+Ensure that you have setup the code on your user account. You may have done this already. Follow the instructions at [Set up your user account](./Set-up-your-user-account)
 
 In this tutorial, we will be connecting the robot and a desktop machine together. To do so, both machines need to expose their IP address to the ROS System. Do the following:
 
@@ -183,4 +183,4 @@ If the robot starts moving crazily or you want to stop it immediately, hitting C
 
 Have fun!!
 
-If you finish the assignment or plan on working more at a different time, remember to power the robot down. Refer the tutorial on [Using the robot](./Using_the_robot). Remember to lock the lab if you are the last one to leave!
+If you finish the assignment or plan on working more at a different time, remember to power the robot down. Refer the tutorial on [Using the robot](./Using-the-robot). Remember to lock the lab if you are the last one to leave!

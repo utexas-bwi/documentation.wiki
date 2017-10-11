@@ -1,4 +1,4 @@
-If ROS has not been installed on the robot you will have to first refernce the instruction in the tutorial: [Installing our code-base on a machine](./Installing_our_code-base_on_a_machine) .
+If ROS has not been installed on the robot you will have to first refernce the instruction in the tutorial: [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine) .
 
 ### Version 2
 

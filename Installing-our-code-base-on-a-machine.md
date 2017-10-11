@@ -53,7 +53,7 @@ If gazebo does not work because of Nvidia Optimus issues, you should install [bu
 
 ##### Testing ROS
 
-If you would like to test ROS, proceed to: [Set up your user account](./Set_up_your_user_account)
+If you would like to test ROS, proceed to: [Set up your user account](./Set-up-your-user-account)
 
 ### Dependency Error Resolution
 

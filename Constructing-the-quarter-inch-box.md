@@ -8,7 +8,7 @@ Required Items
 
 ### Custom Metal
 
-[300px](./File:1-4_Inch_Box_-_Top.png) [97px](./File:1-4_Inch_Box_-_Side.png) [97px](./File:1-4_Inch_Box_-_Side.png) [300px](./File:1-4_Inch_Box_-_Bottom.png)
+[300px](./File:1-4-Inch-Box---Top.png) [97px](./File:1-4-Inch-Box---Side.png) [97px](./File:1-4-Inch-Box---Side.png) [300px](./File:1-4-Inch-Box---Bottom.png)
 
 1.  1x Chassis Top Plate
 2.  2x Chassis Side Plate
@@ -16,7 +16,7 @@ Required Items
 
 ### Other Components
 
-[900px](./File:1-4_Inch_Box_-_Components.png)
+[900px](./File:1-4-Inch-Box---Components.png)
 
 1.  8x 80/20 4101
 2.  32x 3/4" Length Black Oxide 1/4"-20 Screw.
@@ -40,7 +40,7 @@ Build Guide
 -   A washer, if used, will always be used only on the screw side.
 -   Use Loctite on ALL screws, otherwise the screws come loose during normal operation.
 
-[<File:Segbot> V3 - Loctite.png](./File:Segbot_V3_-_Loctite.png)
+[<File:Segbot> V3 - Loctite.png](./File:Segbot-V3---Loctite.png)
 
 ### Instructions
 

@@ -2,7 +2,7 @@ This is a work in progress!
 
 ### **Setting up the code in laptop**
 
-We assume that you have Ubuntu 12.04 installed. If you do not have ROS Hydro installed, run the following commands, or check [Installing our code-base on a machine](./Installing_our_code-base_on_a_machine) for further details.
+We assume that you have Ubuntu 12.04 installed. If you do not have ROS Hydro installed, run the following commands, or check [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine) for further details.
 
 Setup the ROS Repository
 

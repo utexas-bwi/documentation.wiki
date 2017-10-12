@@ -112,6 +112,7 @@ The wireless username and password changes every 6 months. Ask around for the la
 
 Insert these lines with \`identity\` and \`password\` set appropriately:
 
+````
     fast_reauth=0`
     network={
        ssid="utexas"
@@ -124,6 +125,7 @@ Insert these lines with \`identity\` and \`password\` set appropriately:
        password="password"
        phase2="auth=MSCHAPV2"
     }
+````
 
 Reboot the machine and test that the wireless is connected. If the wireless does not work, run the following and try and make sense of the wpa_supplicant output (google is your friend):
 

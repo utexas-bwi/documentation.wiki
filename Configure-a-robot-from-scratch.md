@@ -189,7 +189,7 @@ You will see that there are several outputs which are connected. The HDMI is the
 
 Then, you will need to edit your grub file.
 
-   sudo vim /etc/default/grub
+    sudo vim /etc/default/grub
 
 Add the following line to the file in the GRUB_CMDLINE_LINUX line:
 
@@ -230,7 +230,7 @@ Does the LDAP database require login? No
 
 LDAP account for root:
 
-   cn=admin,dc=nixons-head,dc=csres,dc=utexas,dc=edu
+    cn=admin,dc=nixons-head,dc=csres,dc=utexas,dc=edu
 
 Set the LDAP root account password to the appropriate value.
 
@@ -324,9 +324,9 @@ Note: ONLY the 'official' BWI gmail account should be entered here, NOT your own
 
 The script will run, possibly taking several minutes. Once completed, you can test the sendmail client to ensure that it has been setup correctly with the following command:
 
-`echo `“`Just`` ``testing`` ``my`` ``sendmail`` ``gmail`` ``relay`”` | mail -s `“`Sendmail`` ``Client`` ``Test`”` your.personal.email@company.com`
+    echo "Just testing my sendmail gmail relay" | mail -s "Sendmail Client Test" your.personal.email@company.com
 
-If successful, you should receive an email from the official BWI Gmail account at the email address you replaced with \`your.personal.email@company.com\`.
+If successful, you should receive an email from the official BWI Gmail account at the email address you replaced with 'your.personal.email@company.com'.
 
 If unsuccessful, please open a github issue.
 

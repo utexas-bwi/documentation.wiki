@@ -11,6 +11,7 @@
 
 ### Working with the Arm Robot
 - [[Making an Arm Workspace]]
+- [[Launching the Arm Robot]]
 - [[Launching Arm Robot Demos]]
 - [[Arm Robot Troubleshooting]]
 

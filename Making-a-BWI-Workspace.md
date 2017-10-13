@@ -26,8 +26,8 @@ If you don't have an existing catkin workspace, setup a catkin workspace at `~/c
 
     cd
     mkdir -p catkin_ws/src
-    cd catkin_ws`
-    source /opt/ros/indigo/setup.bash`
+    cd catkin_ws
+    source /opt/ros/indigo/setup.bash
     catkin config --space-suffix _cb --init
     cd src
     wstool init
@@ -36,7 +36,7 @@ If you don't have an existing catkin workspace, setup a catkin workspace at `~/c
 
 Setup your environment. You might want to open `~/.bashrc` in a text editor to ensure you don't have multiple copies of these lines:
 
-echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+    echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 
 **RESTART your terminal**
 

@@ -8,7 +8,11 @@
 ### Working with the Robot
 -   [[Robot Tutorials]]
 -   [[Segbot Regression Testing]]
--   [[Running the Door Visit Demo]]
+
+### Working with the Arm Robot
+- [[Making an Arm Workspace]]
+- [[Launching Arm Robot Demos]]
+- [[Arm Robot Troubleshooting]]
 
 ### Packages
 -   [[Working with Freecad]]

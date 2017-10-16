@@ -16,20 +16,17 @@ On the multi-level map level selector menu:
 
 * click on the correct floor.
 
-On the ''rviz'' screen:
+On the 'rviz' screen:
 
 * set the 2D pose estimate
 * give the robot a nearby 2D destination to help it localize
 
-## 3. Run Logical Navigation
 
-    roslaunch bwi_kr_execution bwi_kr_execution.launch --screen
-
-## 4. Run a Simple Task
+## 3. Run a Simple Task
 
     rosrun bwi_tasks visit_door_list
 
-## 5. Test Elevator Navigation
+## 4. Test Elevator Navigation
 
 Kill (^C) the visit_door_list node from the previous test.
 

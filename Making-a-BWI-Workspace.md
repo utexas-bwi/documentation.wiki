@@ -8,6 +8,18 @@ We'll setup a catkin workspace for you to work with your code, and link it to th
 
     test -d ~/catkin_ws/src && echo "Catkin workspace present"
 
+#### Install catkin_tools and wstool
+
+You must have the ROS repositories which contain the .deb for catkin_tools:
+
+    sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu `lsb_release -sc` main" > /etc/apt/sources.list.d/ros-latest.list'
+    wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
+
+Once you have added that repository, run these commands to install catkin_tools and wstool:
+
+    sudo apt-get update
+    sudo apt-get install python-catkin-tools python-wstool python-rosdep ninja-build
+
 #### Existing catkin workspace
 
 Browse through the current workspace to see what packages are in the workspace. Some of these packages may be ones you are working on, and some of them may have been downloaded while running these install instructions previously. You'll have to remove packages that were downloaded through these install instructions. **If you are unsure, ask for help!**
@@ -36,7 +48,7 @@ If you don't have an existing catkin workspace, setup a catkin workspace at `~/c
 
 Setup your environment. You might want to open `~/.bashrc` in a text editor to ensure you don't have multiple copies of these lines:
 
-    echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+    echo "source ~/catkin_ws/devel_cb/setup.bash" >> ~/.bashrc
 
 **RESTART your terminal**
 

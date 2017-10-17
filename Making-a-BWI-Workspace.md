@@ -56,9 +56,13 @@ Now your workspace is ready to be used. Since our code is installed from system 
 
 ### Downloading our code
 
-Download the appropriate manifest from the [BWI repo](https://github.com/utexas-bwi/bwi/tree/master/rosinstall), rename it .rosinstall and move it into the src directory of your catkin workspace. Then run:
+Download the appropriate manifest from the [BWI repo](https://github.com/utexas-bwi/bwi/tree/master/rosinstall). If you are using ROS Indigo, this would be `indigo.rosinstall`. Rename it to `.rosinstall` and move it into the `src` directory of your catkin workspace. 
+
+Then run:
 
     wstool update
+
+Your `src` directory should contain a bunch of newly downloaded packages.
 
 ### Troubleshooting
 

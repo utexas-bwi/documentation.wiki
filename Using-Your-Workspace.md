@@ -1,3 +1,9 @@
+### Building your workspace
+
+Now that you've pulled down our code, you can build it by running
+
+    catkin build
+
 ### Adding a ROS package to your workspace
 
     cd ~/catkin_ws/src

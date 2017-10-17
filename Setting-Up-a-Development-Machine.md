@@ -21,7 +21,7 @@ Follow the [official documentation](http://wiki.ros.org/indigo/Installation/Ubun
 
 Now install all the necessary packages:
 
-    sudo apt-get install git ros-indigo-desktop-full python-rosinstall ros-indigo-roslint ros-indigo-cmake-modules gringo flex ros-indigo-sound-play ros-indigo-control-toolbox ros-indigo-eband-local-planner ros-indigo-map-server ros-indigo-move-base-msgs ros-indigo-smart-battery-msgs ros-indigo-moveit-* ros-indigo-segway-rmp ros-indigo-gazebo-*
+    sudo apt-get install git ros-indigo-desktop-full python-rosinstall ros-indigo-roslint ros-indigo-cmake-modules gringo flex ros-indigo-sound-play ros-indigo-control-toolbox ros-indigo-eband-local-planner ros-indigo-map-server ros-indigo-move-base-msgs ros-indigo-smart-battery-msgs ros-indigo-segway-rmp
     sudo rosdep init
     rosdep update
 
@@ -33,13 +33,6 @@ ERROR: default sources list file already exists:
 Please delete if you wish to re-initialize
 ````
 
-When setting up an actual robot, define some custom device names:
-
-    source /opt/ros/indigo/setup.bash
-    sudo rosrun segbot_bringup udev_install
-
-Then, reboot the machine.
-
 ##### Testing Gazebo
 
 The ROS installation should pull in the latest version of Gazebo as well. Test the gazebo installation:
@@ -49,7 +42,7 @@ The ROS installation should pull in the latest version of Gazebo as well. Test t
 
 ##### Testing ROS
 
-If you would like to test ROS, proceed to: [Set up your user account](./Set-up-your-user-account)
+If you would like to test ROS, proceed to: [[Making a BWI Workspace]]
 
 ### Dependency Error Resolution
 

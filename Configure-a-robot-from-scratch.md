@@ -80,13 +80,13 @@ Get the required WPA certificate:
 
     sudo mkdir -p /etc/wpa/certs/
     cd /etc/wpa/certs
-    sudo wget --no-check-certificate https://management.pna.utexas.edu/static/faqs/dot1x/GeoTrust_Global_CA.cer
+    sudo wget --no-check-certificate https://management.pna.utexas.edu/howto/dot1x/GeoTrust_Global_CA.cer
 
 Run `ifconfig` to figure out the name of the wireless interface. It is typically `wlan0`, but might be something else, like `wlan3`.
 
     sudo vim /etc/network/interfaces
 
-Insert these lines, substituting the correct wireless interface for \`wlan0\`:
+Insert these lines, substituting the correct wireless interface for `wlan0`:
 
     auto lo
     iface lo inet loopback
@@ -110,13 +110,13 @@ The wireless username and password changes every 6 months. Ask around for the la
 
      sudo vim /etc/wpa/wpa_supplicant.conf
 
-Insert these lines with \`identity\` and \`password\` set appropriately:
+Insert these lines with `identity` and `password` set appropriately:
 
 ````
-    fast_reauth=0`
+    fast_reauth=0
     network={
        ssid="utexas"
-       key_mgmt=WPA-EAP`
+       key_mgmt=WPA-EAP
        eap=TTLS
        ca_cert="/etc/wpa/certs/GeoTrust_Global_CA.cer"
        subject_match="CN=dot1x.utexas.edu"
@@ -264,7 +264,7 @@ Make sure there is a final newline at the end.
 
 Edit the /etc/pam.d/common-session file:
 
-    sudo vim /etc/pam.d/common-session`
+    sudo vim /etc/pam.d/common-session
 
 Before the "session optional pam_ldap.so" line, add this:
 

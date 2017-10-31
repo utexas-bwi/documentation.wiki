@@ -1,4 +1,4 @@
-This article assumes you already finished the [Installing our code base (FRI)](./Installing-our-code-base-(FRI)) guide. If you have not, please do that now.
+This article assumes you already finished the [[Installing our code base]] guide. If you have not, please do that now.
 
 This is a run through the process of setting up and running the robot simulator. This is particularly useful if you want to test your code on a machine other than the robot.
 
@@ -19,19 +19,15 @@ Running the Simulator
 
 Supposing you've done all of this, you can run the simulator by running the ROS Core in a separate terminal window first. You do this by running:
 
-    rosmaster
+    roscore
 
 **NOTE**: Remember to source the setup.bash file in /opt/ros/indigo/setup.bash
 
 Then, you run the simulator like so:
 
-    roslaunch bwi_kr environment_krr2014.launch
+    roslaunch bwi_launch simulation.launch
 
 **NOTE**: Remember to source the other setup.bash file in your catkin workspace (~/catkin_ws/devel/setup.bash)
-
-If you are going to use the knowledge base or action executor, make sure you also launch
-
-    roslaunch bwi_kr_execution bwi_kr_execution_simulation.launch
 
 That should be it. Check for any errors and warnings (red and yellow text) as they might warn you about missing dependencies.
 

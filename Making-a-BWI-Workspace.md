@@ -64,6 +64,10 @@ Then run:
 
 Your `src` directory should contain a bunch of newly downloaded packages.
 
+To install the dependencies of the new packages, navigate to the root of the workspace
+
+    rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
+
 ### Troubleshooting
 
 #### Nvidia Optimus Issues

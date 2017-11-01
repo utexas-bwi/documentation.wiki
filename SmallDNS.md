@@ -25,12 +25,12 @@ Requirements:
 
 Source code is available [here](https://github.com/pato/smallDNS)
 
-Suggested deployment
+Deployment
 --------------------
 
--   Run `dnsServer.py` on server
+-   Run `dnsServer.py` on the server
 -   Clone repository to robot and edit `pingDNS.sh` replacing `server='localhost'` with `server='nixons-head.csres.utexas.edu'`
--   Set up cron job to execute `pingDNS.sh` at a reasonable interval (Such as `*/5 * * * * ~/smallDNS/pingDNS.sh >> ~/smallDNS/.pingLog`)
+-   Set up cron job to execute `pingDNS.sh` at a reasonable interval (Such as `*/5 * * * * /home/bwilab/smallDNS/pingDNS.sh >> /home/bwilab/smallDNS/.pingLog`). Switch to `root` and use `crontab -e` to add this
 
 Integration into bwi_dashboard
 -------------------------------

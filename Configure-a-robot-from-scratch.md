@@ -68,6 +68,10 @@ For the robot to have authorized access to the lab server: build, install, and c
 
 [The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
 
+### Configure smallDNS
+
+Follow the client installation instructions to configure [[SmallDNS]].
+
 ### Manually Configure Network
 
 #### Wireless
@@ -99,12 +103,14 @@ Insert these lines, substituting the correct wireless interface for `wlan0`:
 
 On Xenial with the new Segway RMP 110's, that wifi stanza looks like this:
 
+````
     auto wlp6s0
     iface wlp6s0 inet dhcp
-      pre-up ifconfig wlp6s0 up
-      pre-up wpa_supplicant -iwlp6s0 -Dnl80211 -c/etc/wpa/wpa_supplicant.conf -B
-      post-down killall wpa_supplicant
-      post-down ifconfig wlp6s0 down
+        pre-up ifconfig wlp6s0 up
+        pre-up wpa_supplicant -iwlp6s0 -Dnl80211 -c/etc/wpa/wpa_supplicant.conf -B
+        post-down killall wpa_supplicant
+        post-down ifconfig wlp6s0 down
+````
 
 The wireless username and password changes every 6 months. Ask around for the latest one. Use them to configure the WPA supplicant configuration:
 

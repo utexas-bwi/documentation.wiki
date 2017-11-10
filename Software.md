@@ -10,6 +10,7 @@
 -   [[Segbot Regression Testing]]
 
 ### Working with the Arm Robot
+- [[Using the arm robot]]
 - [[Making an Arm Workspace]]
 - [[Launching the Arm Robot]]
 - [[Launching Arm Robot Demos]]

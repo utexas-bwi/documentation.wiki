@@ -35,7 +35,7 @@ Deployment
 Server Deployment
 ------------------
 
-Run ./dnsServer32 on nixons-head
+Log into nixons-head as bwilab. Run `sudo ~/smallDNS/dnsServer32`
 
 Integration into bwi_dashboard
 -------------------------------

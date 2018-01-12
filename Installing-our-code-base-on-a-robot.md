@@ -6,67 +6,67 @@ Below is a script outline that can be used to install the code base on the versi
 
 ````
 #!/bin/bash
-   
-# Coose a name for for workspace directory
+   
+# Coose a name for for workspace directory
 
 DIR=~/segbot_ws
 
-# Add source statement for ROS distribution to your bashrc file
-echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-source /opt/ros/indigo/setup.bash
+# Add source statement for ROS distribution to your bashrc file
+echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+source /opt/ros/indigo/setup.bash
 
-# Create your workspace directory and cd into it
+# Create your workspace directory and cd into it
 
-mkdir -p $DIR/src
-cd $DIR/src
+mkdir -p $DIR/src
+cd $DIR/src
 
-# Init the workspace and cmake it to ensure it is working properly
+# Init the workspace and cmake it to ensure it is working properly
 
 catkin_init_workspace
-cd $DIR
+cd $DIR
 catkin_make
 
 
-# Source the setup.bash in your devel folder created by the cmake command and go into src directory
+# Source the setup.bash in your devel folder created by the cmake command and go into src directory
 
-echo "source $DIR/devel/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-source $DIR/devel/setup.bash
-cd $DIR
+echo "source $DIR/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+source $DIR/devel/setup.bash
+cd $DIR
 
-# Create enviroment variable for ROS_DISTRO
+# Create enviroment variable for ROS_DISTRO
 
-echo "export ROS_DISTRO=indigo" >> ~/.bashrc
-source ~/.bashrc
+echo "export ROS_DISTRO=indigo" >> ~/.bashrc
+source ~/.bashrc
 
-# Pull code base from git into your workspace src directory
+# Pull code base from git into your workspace src directory
 
-wstool init src `[`https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall`](https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall)
+wstool init src "https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall"
 
-# Ensure all dependicies are installed for the code base
+# Ensure all dependicies are installed for the code base
 
-rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
+rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
 
 
-# Return to the top level of your workspace and run cmake
+# Return to the top level of your workspace and run cmake
 
-cd $DIR
-source $DIR/devel/setup.bash
+cd $DIR
+source $DIR/devel/setup.bash
 catkin_make
 
-cd $DIR
+cd $DIR
 ````
 ### Version 3
 
 The following enviroment variable must be in your bashrc file to utilize the version 3 robot.
 
 ````
-export SEGWAY_INTERFACE_ADDRESS=10.66.171.1
-export SEGWAY_IP_ADDRESS=10.66.171.5
-export SEGWAY_IP_PORT_NUM=8080
-export SEGWAY_BASE_PLATFORM=RMP_210
-export SEGWAY_PLATFORM_NAME=RMP_210
+export SEGWAY_INTERFACE_ADDRESS=10.66.171.1
+export SEGWAY_IP_ADDRESS=10.66.171.5
+export SEGWAY_IP_PORT_NUM=8080
+export SEGWAY_BASE_PLATFORM=RMP_210
+export SEGWAY_PLATFORM_NAME=RMP_210
 ````
 
 Below is a script outline that can be used to install the code base on the version 3 robot.
@@ -74,68 +74,68 @@ Below is a script outline that can be used to install the code base on the versi
 ````
 #!/bin/bash
 
-# Choose a name for for workspace directory
+# Choose a name for for workspace directory
 
 DIR=~/segbot_ws
 
 
-# Add source statement for ROS distribution to your bashrc file
+# Add source statement for ROS distribution to your bashrc file
 
-echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-source /opt/ros/indigo/setup.bash
-
-
-# Create your workspace directory and cd into it
-
-mkdir -p $DIR/src
-cd $DIR/src
+echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+source /opt/ros/indigo/setup.bash
 
 
-# Init the workspace and cmake it to ensure it is working properly`
+# Create your workspace directory and cd into it
+
+mkdir -p $DIR/src
+cd $DIR/src
+
+
+# Init the workspace and cmake it to ensure it is working properly`
 
 catkin_init_workspace
-cd $DIR
+cd $DIR
 catkin_make
 
-# Source the setup.bash in your devel folder created by the cmake command and go into src directory
+# Source the setup.bash in your devel folder created by the cmake command and go into src directory
 
-echo "source $DIR/devel/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-source $DIR/devel/setup.bash
-cd $DIR
-
-
-# Create environment variable for ROS_DISTRO
-
-echo "export ROS_DISTRO=indigo" >> ~/.bashrc
-source ~/.bashrc
+echo "source $DIR/devel/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+source $DIR/devel/setup.bash
+cd $DIR
 
 
-# Add Segbot v3 Environment Variables for Communicating with the Updated Base`
+# Create environment variable for ROS_DISTRO
+
+echo "export ROS_DISTRO=indigo" >> ~/.bashrc
+source ~/.bashrc
 
 
-echo "export SEGWAY_INTERFACE_ADDRESS=10.66.171.1" >> ~/.bashrc
-echo "export SEGWAY_IP_ADDRESS=10.66.171.5" >> ~/.bashrc
-echo "export SEGWAY_IP_PORT_NUM=8080" >> ~/.bashrc
-echo "export SEGWAY_BASE_PLATFORM=RMP_210" >> ~/.bashrc
-echo "export SEGWAY_PLATFORM_NAME=RMP_210" >> ~/.bashrc
-source ~/.bashrc
+# Add Segbot v3 Environment Variables for Communicating with the Updated Base`
 
 
-# Pull code base from git into your workspace src directory
+echo "export SEGWAY_INTERFACE_ADDRESS=10.66.171.1" >> ~/.bashrc
+echo "export SEGWAY_IP_ADDRESS=10.66.171.5" >> ~/.bashrc
+echo "export SEGWAY_IP_PORT_NUM=8080" >> ~/.bashrc
+echo "export SEGWAY_BASE_PLATFORM=RMP_210" >> ~/.bashrc
+echo "export SEGWAY_PLATFORM_NAME=RMP_210" >> ~/.bashrc
+source ~/.bashrc
 
-wstool init src `[`https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall`](https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall)
 
-# Ensure all dependencies are installed for the code base
+# Pull code base from git into your workspace src directory
 
-rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
+wstool init src `[`https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall`](https://raw.githubusercontent.com/utexas-bwi/bwi/master/rosinstall/$ROS_DISTRO.rosinstall)
 
-# Return to the top level of your workspace and run cmake
+# Ensure all dependencies are installed for the code base
 
-cd $DIR
-source $DIR/devel/setup.bash
+rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
+
+# Return to the top level of your workspace and run cmake
+
+cd $DIR
+source $DIR/devel/setup.bash
 catkin_make
 
-cd $DIR
+cd $DIR
 ````

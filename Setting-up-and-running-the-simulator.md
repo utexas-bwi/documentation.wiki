@@ -35,15 +35,11 @@ That should be it. Check for any errors and warnings (red and yellow text) as th
 
 If you want to open all doors in the simulator, you can simply run:
 
-    rosservice call /update_doors "door:' ' open:true all_doors: true"
-
-Alternatively if that doesn't work, try:
-
-    rosservice call /update_doors "door" true true
+    rosservice call /update_doors "door:' ' open:true all_doors: true timeout:0"
 
 You can specify any door by specifying the door name. For example, if you want to open the largest door in GDC 3.414B (denoted door 1), you'd run:
 
-    rosservice call /update_doors "door: 'd3_414b1' open: true all_doors: false"
+    rosservice call /update_doors "door: 'd3_414b1' open: true all_doors: false timeout:0"
 
 Tab-complete also works for ROS commands, so if you tab after typing **/update_doors**, it will fill out a template argument for opening doors.
 

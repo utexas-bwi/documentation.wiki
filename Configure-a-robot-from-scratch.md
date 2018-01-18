@@ -136,7 +136,7 @@ Reboot the machine and test that the wireless is connected. If the wireless does
 
     sudo ifconfig <wireless-interface-name> down
     sudo ifconfig <wireless-interface-name> up
-    wpa_supplicant -i<wireless-interface-name> -Dnl80211 -c/etc/wpa/wpa_supplicant.conf
+    sudo wpa_supplicant -i<wireless-interface-name> -Dnl80211 -c/etc/wpa/wpa_supplicant.conf
 
 #### Ethernet
 
@@ -219,7 +219,11 @@ LDAP stands for Lightweight Directory Access Protocol. We use it to share user a
 
     sudo apt-get install libnss-ldapd libpam-ldap nscd
 
-You will be asked some configuration questions. Answer them carefully. Set the server URI to:
+You will be asked some configuration questions. Answer them carefully. 
+
+For **libnss-ldapd** configuration, select: “group”, “passwd”, and “shadow”.
+
+For LDAP: Set the server URI to:
 
     ldap://nixons-head.csres.utexas.edu/bwildapadmin
 
@@ -244,8 +248,6 @@ Set the LDAP root account password to the appropriate value.
 If you make a mistake and need to change a value, go through the menu again by issuing this command:
 
     sudo dpkg-reconfigure ldap-auth-config
-
-For **libnss-ldapd** configuration, select: “group”, “passwd”, and “shadow”.
 
 ### Configure LDAP
 

@@ -36,8 +36,7 @@ Add the Google Chrome and ROS repositores:
 Install some more packages:
 
     sudo apt-get update
-    sudo apt-get install emacs google-chrome-stable gnome-tweak-tool openssh-server sshfs terminator vim
-    sudo apt-get install git mercurial python-catkin-lint python-catkin-tools python-wstool sshfs subversion
+    sudo apt-get install emacs google-chrome-stable gnome-tweak-tool openssh-server terminator vim  git mercurial python-catkin-lint python-catkin-tools python-wstool sshfs subversion libtbb-dev
 
 Install the corresponding version of ROS. On Trusty:
 

@@ -28,8 +28,8 @@ Source code is available [here](https://github.com/pato/smallDNS)
 Deployment
 --------------------
 
--   Run `dnsServer.py` on the server
--   Clone repository to robot and edit `pingDNS.sh` replacing `server='localhost'` with `server='nixons-head.csres.utexas.edu'`
+-   Clone repository to the robot under bwilab.
+-   Edit `pingDNS.sh` replacing `server='localhost'` with `server='nixons-head.csres.utexas.edu'`
 -   Set up cron job to execute `pingDNS.sh` at a reasonable interval (Such as `*/5 * * * * /home/bwilab/smallDNS/pingDNS.sh >> /home/bwilab/smallDNS/.pingLog`). Switch to `root` and use `crontab -e` to add this
 
 Server Deployment

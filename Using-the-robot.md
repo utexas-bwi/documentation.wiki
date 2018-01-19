@@ -1,44 +1,70 @@
-This page contains basic instructions for operating the robot. When the robots are being heavily used, we make use of a [signup sheet](https://docs.google.com/spreadsheet/ccc?key=0Aq02p1zESnk2dFhsWFFqalFvLWtFQ1pSY252Z3lWX2c#gid=0). Check the signup sheet to see if it is current, and if so then please reserve a slot. If the signup sheet is not current, robots are available on a first come first serve basis.
+This page contains basic instructions for operating the robot. Robots are available on a first come first serve basis. In periods of high demand there may be a signup system in place. Ask if you aren't certain.
 
 Unplugging the robot from the wall
 ----------------------------------
 
-Find the robot you plan on using. Unplug the robot by following these steps:
+Find the robot you plan on using.
 
-1.  Every time you start working with the robot, you should disconnect it from charging at the wall. Find the white connector from the battery charger and disconnect the battery. Please detach by holding the connectors only, and don't pull the connection apart using the wires as they may break off.
+Every time you start working with the robot, you should disconnect it from charging at the wall. Find the cable leading from the charging brick to the robot and disconnect it. Please detach by holding the connectors only, and don't pull the connection apart using the wires as they may break off.
 
-2.  The power inverter (black and blue box sitting on the bottom base of the robot) has another cable with a white connector. Connect this cable to cable going to the large battery on the robot (the one you just disconnected). *We have 2 different inverters in use. Images for both inverters are shown below*
- 
-3.  ***Before leaving the lab, ensure that you put the robot back on charging***
+***Before leaving the lab, ensure that you put the robot back on charging***
 
 Power on the robot
 ------------------
 
-1.  Now we will turn on the robot and its laptop. To turn the power inverter (black and blue box) on, flip the switch on the power inverter An led will turn on indicating that the inverter is on and powering the Segway and all the sensors.
-  
-2.  Now, turn the segway laptop on. Open up the laptop lid, and press the power button. Use the appropriate user/pass to log onto the machine.
+The exact steps vary from robot to robot. If you are not certain which robot is which, please ask.
 
-3.  Now turn the Segway base on. Locate the power buttons underneath the bottom of the Segway base. First press the green to power the base, you'll feel it sink and stay sunken.
+#### V2
+
+1.  We will turn on the robot and its laptop. Find the panel on the robot. There is a large, three-position flip switch with the two extreme positions labeled "Charger" and "Battery". Flip from charger all the way to battery. The middle position has no specific function.
+  
+2.  Now, turn the laptop on. Open up the laptop lid, and press the power button. Use the appropriate user/pass to log onto the machine.
+
+3.  Now turn the Segway base on. Locate the power buttons underneath the bottom of the Segway base. First press the green to power the base, you'll feel it sink and stay sunken. It will light up.
 
 4.  Then press the yellow button to turn the segway processors on. You'll hear an audible beep and the blue light will turn on. ***While the segway processors are on, do not move the robots manually!***.
   
 5.  You should now be able to operate the robot using the laptop.
+
+#### V3
+
+1. Verify that the e-stop (red button located near the center of the robot) is disengaged (pulled all the way up).
+
+2. Press the small metal button near the charging connector. The computer and the base should start.
+
+3. Ensure that the wireless keyboard is on.
+
+4. You should now be able to use the robot.
+
+#### V4
+
+1. Verify that the e-stop (red button located near the top of the robot) is disengaged (pulled all the way up).
+
+2. Press the small metal button on the e-stop box. The base should turn on
+
+3. Crouch down in front of the robot. Reach through the gap between the right side of the computer in the base and the metal box around it. The power button is located between the start of the case and the first ridge. Press it.
+
+4. You should now be able to use the robot.
 
 Charging the robot
 ------------------
 
 It’s important that the robot is off and charging before you leave. To accomplish this:
 
-1.  You need to do this before you leave the lab.
-2.  Power off the Segway base. Press the the green button. All lights on the segway base should go off.
+#### V2
 
-3.  Turn off the laptop (standard laptop shutdown).
+1.  Power off the Segway base. Press the the green button. All lights on the segway base should go off.
 
-4.  Turn off the power inverter (the black and blue box on the robot base). The indicator light should go off.
+2.  Turn off the laptop (standard laptop shutdown).
 
-5.  Disconnect the power inverter from the battery (the white connector connecting these cables together).
+3. Flip the switch on the robot panel to "Charger"
 
-6.  Connect the battery to the battery charger while the battery charger is not plugged into the wall, by connecting the two white connectors together.
+4.  Connect the charger to the robot.
 
-7.  Plug in the battery power charger into the wall. Select battery size as large (6A). Verify that the voltage is set to 12v.
+#### V3 and V4
 
+1. Press the power button.
+
+2. Connect the robot to its charger
+
+3. Verify that the lights on the charger are lit up either green or red.

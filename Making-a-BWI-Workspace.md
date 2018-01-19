@@ -43,6 +43,7 @@ If you don't have an existing catkin workspace, setup a catkin workspace at `~/c
     catkin config --space-suffix _cb --init
     cd src
     wstool init
+    catkin build
 
 #### Setting up your environment
 
@@ -50,9 +51,11 @@ Setup your environment. You might want to open `~/.bashrc` in a text editor to e
 
     echo "source ~/catkin_ws/devel_cb/setup.bash" >> ~/.bashrc
 
+`devel_cb/setup.bash` is created after building your workspace, so be sure that you ran the build command in the previous section.
+
 **RESTART your terminal**
 
-Now your workspace is ready to be used. Since our code is installed from system binaries, it is already available. To understand environment setup in more details, check out the [tutorial](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment) on the ROS wiki. You should now proceed to the [[Navigation Tutorial]].
+This will ensure that you have the workspace sourced.
 
 ### Downloading our code
 
@@ -67,6 +70,10 @@ Your `src` directory should contain a bunch of newly downloaded packages.
 To install the dependencies of the new packages, navigate to the root of the workspace
 
     rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO -y
+
+### Next Steps
+
+Now your workspace is ready to be used. To understand environment setup in more details, check out the [tutorial](http://www.ros.org/wiki/ROS/Tutorials/InstallingandConfiguringROSEnvironment) on the ROS wiki. You should now proceed to the [[Navigation Tutorial]].
 
 ### Troubleshooting
 

@@ -17,9 +17,10 @@
 - [[Arm Robot Troubleshooting]]
 
 ### Packages
--   [[Working with Freecad]]
--   [[DNS Server - smallDNS | SmallDNS ]]
--   [[CMASS DNS and Diagnostics Server]]
+- [[Working with Freecad]]
+- [[DNS Server - smallDNS | SmallDNS ]]
+- [[CMASS DNS and Diagnostics Server]]
+- [[Compiling packages]]
 
 ## Managing Robot Software
 

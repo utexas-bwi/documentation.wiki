@@ -12,6 +12,8 @@ On this page, you'll find all the tutorials that allow you to work with the robo
 * [[Connecting a robot to a desktop]]
 * [[Speech recognition]]
 * [[Creating a map with gmapping]]
+- [[Launching Arm Robot Demos]]
+- [[Arm Robot Troubleshooting]]
 
 ### Planning Tutorials
 

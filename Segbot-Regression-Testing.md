@@ -2,13 +2,19 @@ These are tests that should work when updating to the basic BWI and Segbot softw
 
 ## 1. Launch Basic Segbot Nodes
 
-On a version 2 Segbot, power on the base, then run:
+First try things in simulation:
+
+    roslaunch bwi_launch simulation.launch
+
+On a real version 2 Segbot, power on the base, then run:
 
     roslaunch bwi_launch segbot_v2.launch
 
 Or, if it's a version 3 robot:
 
     roslaunch bwi_launch segbot_v3.launch
+
+The version 4 robots work similarly.
 
 ## 2. Set the Correct Map Level and Localize
 

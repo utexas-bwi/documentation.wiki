@@ -14,7 +14,7 @@ Or, if it's a version 3 robot:
 
     roslaunch bwi_launch segbot_v3.launch
 
-The version 4 robots work similarly.
+The version 4 robot works similarly.
 
 ## 2. Set the Correct Map Level and Localize
 

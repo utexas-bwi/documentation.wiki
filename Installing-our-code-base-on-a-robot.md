@@ -139,3 +139,18 @@ catkin_make
 
 cd $DIR
 ````
+
+### Version 4
+
+The V4 base uses slightly different values. It's important to export them into your environment _after_ you source the workspace. 
+
+````
+sws() {
+  source ~/catkin_ws/devel/setup.bash
+  export SEGWAY_INTERFACE_ADDRESS=10.66.171.1
+  export SEGWAY_IP_ADDRESS=10.66.171.5
+  export SEGWAY_IP_PORT_NUM=8080
+  export SEGWAY_BASE_PLATFORM=RMP_110
+  export SEGWAY_PLATFORM_NAME=RMP_110
+}
+````

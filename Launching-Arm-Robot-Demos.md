@@ -1,9 +1,9 @@
 ### Grasping
 
-For the grasping demo after launching the arm and moving the robot near a table with objects:
+After launching the arm, ensure that the Xtion camera is running. If it is not
 
-    roslaunch mimic_motion agile_grasp_demo.launch
+    roslaunch segbot_sensors xtion.launch
 
-And in another shell
+Move the robot near a table with objects:
 
-    rosrun mimic_motion agile_grasp_demo
+    rosrun segbot_arm_manipulation demo_grasp_action_client

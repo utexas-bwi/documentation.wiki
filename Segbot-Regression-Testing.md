@@ -34,7 +34,7 @@ On the 'rviz' screen:
 
 ## 4. Test Elevator Navigation
 
-Kill (^C) the visit_door_list node from the previous test.
+Interrupt (^C) the visit_door_list node from the previous test.
 
 In its place, run:
 

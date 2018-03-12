@@ -5,11 +5,11 @@
 
 Run the following command:
 
-    rosrun bwi_planning_common mark_locations <yaml-map-file> <locations-file-to-be-saved>
+    rosrun bwi_planning_common logical_marker <yaml-map-file> <locations-file-to-be-saved>
 
 The tool is primitive, but it'll do (pig). You can use it to mark locations using the following instructions. Keypresses have to be done while the gui window is active, and text has to be typed on the terminal:
 
-    Will write locations to file: `<locations-file-to-be-saved>
+    Will write locations to file: <locations-file-to-be-saved>
     Select rectangular region using click + drag.
     Press 'a' to accept selection into current location.
     Press 'n' to accept current location with name.

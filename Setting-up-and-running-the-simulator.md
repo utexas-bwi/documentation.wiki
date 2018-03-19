@@ -7,8 +7,8 @@ Prerequisites
 
 For your computer to run the simulator, it must:
 
--   Use Ubuntu 14.04
--   Have ROS Indigo installed
+-   Use Ubuntu 16.04
+-   Have ROS Kinetic installed
 -   Have Gazebo installed
 -   Hove the UTexas BWI codebase running
 
@@ -21,11 +21,11 @@ Supposing you've done all of this, you can run the simulator by running the ROS 
 
     roscore
 
-**NOTE**: Remember to source the setup.bash file in /opt/ros/indigo/setup.bash
+**NOTE**: Remember to source the setup.bash file in /opt/ros/kinetic/setup.bash
 
 Then, you run the simulator like so:
 
-    roslaunch bwi_launch simulation.launch
+    roslaunch bwi_launch simulation_v2.launch
 
 **NOTE**: Remember to source the other setup.bash file in your catkin workspace (~/catkin_ws/devel/setup.bash)
 
@@ -43,11 +43,3 @@ You can specify any door by specifying the door name. For example, if you want t
 
 Tab-complete also works for ROS commands, so if you tab after typing **/update_doors**, it will fill out a template argument for opening doors.
 
-## Waiting for namespaces
-If you get an error about namespaces when you launch Gazebo, you may need to install the latest version. Run these commands:
-````
-sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu trusty main" > /etc/apt/sources.list.d/gazebo-latest.list'
-wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
-sudo apt-get update
-sudo apt-get upgrade
-````

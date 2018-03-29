@@ -4,7 +4,7 @@ Create your user-side rosdep cache:
 
     rosdep update
 
-We'll setup a catkin workspace for you to work with your code, and link it to the ROS Indigo installation. First, you'll have to figure out if an existing workspace is present. You can check with the following command:
+We'll setup a catkin workspace for you to work with your code, and link it to the ROS Kinetic installation. First, you'll have to figure out if an existing workspace is present. You can check with the following command:
 
     test -d ~/catkin_ws/src && echo "Catkin workspace present"
 
@@ -39,7 +39,7 @@ If you don't have an existing catkin workspace, setup a catkin workspace at `~/c
     cd
     mkdir -p catkin_ws/src
     cd catkin_ws
-    source /opt/ros/indigo/setup.bash
+    source /opt/ros/kinetic/setup.bash
     catkin config --init
     cd src
     wstool init
@@ -59,7 +59,7 @@ This will ensure that you have the workspace sourced.
 
 ### Downloading our code
 
-Download the appropriate manifest from the [BWI repo](https://github.com/utexas-bwi/bwi/tree/master/rosinstall). If you are using ROS Indigo, this would be `indigo.rosinstall`. Rename it to `.rosinstall` and move it into the `src` directory of your catkin workspace. 
+Download the appropriate manifest from the [BWI repo](https://github.com/utexas-bwi/bwi/tree/master/rosinstall). If you are using ROS Kinetic, this would be `kinetic.rosinstall`. Rename it to `.rosinstall` and move it into the `src` directory of your catkin workspace. 
 
 Then run:
 

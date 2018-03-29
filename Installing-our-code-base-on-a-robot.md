@@ -1,4 +1,4 @@
-If ROS has not been installed on the robot you will have to first refernce the instruction in the tutorial: [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine) .
+If ROS has not been installed on the robot you will have to first reference the instruction in the tutorial: [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine) .
 
 ### Version 2
 
@@ -7,14 +7,14 @@ Below is a script outline that can be used to install the code base on the versi
 ````
 #!/bin/bash
    
-# Coose a name for for workspace directory
+# Choose a name for for workspace directory
 
 DIR=~/segbot_ws
 
 # Add source statement for ROS distribution to your bashrc file
-echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
 source ~/.bashrc
-source /opt/ros/indigo/setup.bash
+source /opt/ros/kinetic/setup.bash
 
 # Create your workspace directory and cd into it
 
@@ -37,7 +37,7 @@ cd $DIR
 
 # Create enviroment variable for ROS_DISTRO
 
-echo "export ROS_DISTRO=indigo" >> ~/.bashrc
+echo "export ROS_DISTRO=kinetic" >> ~/.bashrc
 source ~/.bashrc
 
 # Pull code base from git into your workspace src directory
@@ -81,9 +81,9 @@ DIR=~/segbot_ws
 
 # Add source statement for ROS distribution to your bashrc file
 
-echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
 source ~/.bashrc
-source /opt/ros/indigo/setup.bash
+source /opt/ros/kinetic/setup.bash
 
 
 # Create your workspace directory and cd into it
@@ -108,7 +108,7 @@ cd $DIR
 
 # Create environment variable for ROS_DISTRO
 
-echo "export ROS_DISTRO=indigo" >> ~/.bashrc
+echo "export ROS_DISTRO=kinetic" >> ~/.bashrc
 source ~/.bashrc
 
 

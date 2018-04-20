@@ -16,4 +16,4 @@ Launch the grasp action server
 
 Move the robot near a table with objects:
 
-    rosrun segbot_arm_manipulation demo_grasp_action_client
+    rosrun segbot_arm_manipulation demo_grasp_and_lay_down 

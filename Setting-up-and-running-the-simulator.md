@@ -10,7 +10,7 @@ For your computer to run the simulator, it must:
 -   Use Ubuntu 16.04
 -   Have ROS Kinetic installed
 -   Have Gazebo installed
--   Hove the UTexas BWI codebase running
+-   Have the UTexas BWI codebase running
 
 All this is covered in the [[Installing our code base]] guide
 

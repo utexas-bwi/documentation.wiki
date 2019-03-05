@@ -1,4 +1,4 @@
-### Copying an existing workspace from one computer to another on the network: 
+### Copying an existing workspace from one computer to another one the network: 
 
 If you have a workspace set up on one computer (for example on rodriguez), and you want to copy it to a different computer, then log on to the new computer and then type:
 

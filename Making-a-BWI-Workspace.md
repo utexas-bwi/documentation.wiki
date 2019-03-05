@@ -1,3 +1,21 @@
+### Copying an existing workspace from one computer to another on the network: 
+
+If you have a workspace set up on one computer (for example on rodriguez), and you want to copy it to a different computer, then log on to the new computer and then type:
+
+$    rsync -havzP rodriguez.csres.utexas.edu:"~/catkin_ws" .
+
+This command should copy over your catkin_ws to the new computer.
+
+Note: If the existing workspace is on a robot then you need to get the robot's ip by typing:
+
+$    curl http://nixons-head.csres.utexas.edu:7979/hosts
+
+This will open up a list with the ip for each robot (for example: 10.147.179.168 bender). Then type:
+
+$    rsync -havzP 10.147.179.168:"~/catkin_ws" .
+
+
+
 ### User Setup
 
 Create your user-side rosdep cache:

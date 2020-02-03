@@ -153,4 +153,5 @@ sws() {
   export SEGWAY_BASE_PLATFORM=RMP_110
   export SEGWAY_PLATFORM_NAME=RMP_110
 }
+sws
 ````

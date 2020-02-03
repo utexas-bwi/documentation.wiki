@@ -143,6 +143,7 @@ cd $DIR
 ### Version 4
 
 The V4 base uses slightly different values. It's important to export them into your environment _after_ you source the workspace. 
+Add the convenience function `sws` to the bottom of your `.bashrc`.
 
 ````
 sws() {

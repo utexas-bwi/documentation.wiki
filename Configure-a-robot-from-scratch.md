@@ -220,8 +220,6 @@ LDAP stands for Lightweight Directory Access Protocol. We use it to share user a
 
 You will be asked some configuration questions. Answer them carefully. 
 
-For **libnss-ldapd** configuration, select: “group”, “passwd”, and “shadow”.
-
 For LDAP: Set the server URI to:
 
     ldap://nixons-head.csres.utexas.edu/bwildapadmin
@@ -232,7 +230,17 @@ Set the server LDAP search base to:
 
     dc=nixons-head,dc=csres,dc=utexas,dc=edu
 
+For **libnss-ldapd** configuration, select: “group”, “passwd”, and “shadow”.
+
 Set the LDAP version to 3.
+
+Again, set the server URI to:
+
+    ldap://nixons-head.csres.utexas.edu/bwildapadmin
+
+And again, set the distinguished name of the search base:
+
+    dc=nixons-head,dc=csres,dc=utexas,dc=edu
 
 Make local root Database admin: Yes
 

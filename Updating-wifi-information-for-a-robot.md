@@ -23,28 +23,14 @@ This updates the `wpa_supplicant.conf` file to use the new credentials for the `
 
 and replace the contents with the following
 
-    auto lo
-    iface lo inet loopback
-    auto wlan0
-    iface wlan0 inet dhcp
-    pre-up ifconfig wlan0 up
-    pre-up wpa_supplicant -iwlan0 -Dnl80211 -c/etc/wpa/wpa_supplicant.conf -B
+    auto wlo1
+    iface wlo1 inet dhcp
+    pre-up ip link set dev wlo1 up
+    pre-up wpa_supplicant -iwlo1 -Dnl80211 -c/etc/wpa_supplicant.conf -B
     post-down killall wpa_supplicant
-    post-down ifconfig wlan0 down
+    post-down ip link set dev wlo1 down
 
-be sure to update the instances of `wlan0` if your wireless interface is named something else, i.e. `wlan3`, `wlan0r1` etc.
-
-## Depreciated Methods
-### This method still works for personal accounts, but UTCS help no longer gives out wifi accounts. 
-
-Edit the following file:
-
-    sudo vim /etc/wpa/wpa_supplicant.conf
-
-Change the information to the new username/password:
-
-    identity="username"
-    password="password"
+be sure to update the instances of `wlo1` if your wireless interface is named something else, i.e. `wlan3`, `wlan0r1` etc.
 
 
 

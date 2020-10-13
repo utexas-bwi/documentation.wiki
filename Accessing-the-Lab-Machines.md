@@ -44,25 +44,33 @@ SSH access is restricted to those on the UT network or those that have their pri
 ### Teamviewer
 You can also access these machines via TeamViewer. The IDs for each machine are listed below:
 
-`Modric	1 585 315 477`
+`modric	1 585 315 477`
 
-`Lukaku	1 705 377 095`
+`lukaku	1 705 377 095`
 
-`Rodriguez 1 703 907 273`
+`rodriguez 1 703 907 273`
 
-`Kane 1 701 853 002`
+`kane 1 701 853 002`
 
-`Kif 1 705 387 455`
+`kif 1 705 387 455`
 
-`Zapp 1 688 158 079`
+`zapp 1 688 158 079`
 
-`Hynotoad 1 696 709 067	`
+`hynotoad 1 696 709 067	`
 
-`Nibbler 1 912 631 547`
+`nibbler 1 912 631 547`
 
-`Ozil 1 696 743 360`
+`ozil 1 696 743 360`
 
-`DrPerceptron 1 519 609 655`
+`drPerceptron 1 519 609 655`
+
+### AnyDesk
+
+`ozil 423503776`
+
+`kane 136556441`
+
+`rodriguez 948196267`
 
 ## Requesting Credentials
 TODO

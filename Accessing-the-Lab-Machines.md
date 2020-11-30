@@ -24,7 +24,7 @@ lukaku,
 kane
 
 ### Deep Learning Nodes
-dr-perceptron
+dr-perceptron, dr-light, commander-sigma
 
 Note: Access to these are further restricted. You need additional approval and credentials to access these machines.
 
@@ -32,7 +32,7 @@ Note: Access to these are further restricted. You need additional approval and c
 
 ## Remote Access
 
-There are two ways to access the lab machines remotely- secure shell and TeamViewer.
+There are two ways to access the lab machines remotely- secure shell and graphically through TeamViewer or AnyDesk.
 
 ### SSH
 You can ssh into any of the lab machines by using it's public address, e.g. 
@@ -65,6 +65,14 @@ You can also access these machines via TeamViewer. The IDs for each machine are 
 `drPerceptron 1 519 609 655`
 
 ### AnyDesk
+
+`lukaku	505591160`
+
+`kif 200707533`
+
+`zapp 265540998`
+
+`hynotoad 213056687`
 
 `ozil 423503776`
 

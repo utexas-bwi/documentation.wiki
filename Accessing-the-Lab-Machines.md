@@ -23,6 +23,12 @@ rodriguez,
 lukaku,
 kane
 
+### Dual GPU
+singularity-0, 
+singularity-1,
+hal-9003
+nine-tomorrows
+
 ### Deep Learning Nodes
 dr-perceptron, dr-light, commander-sigma
 
@@ -64,6 +70,17 @@ You can also access these machines via TeamViewer. The IDs for each machine are 
 
 `drPerceptron 1 519 609 655`
 
+`singularity-0 280 410 942`
+ 
+`nine-tomorrows 757 317 781`
+
+`hal-9003 284 502 343`
+
+`singularity-1 452 109 227`
+
+
+
+
 ### AnyDesk
 
 `lukaku	505591160`
@@ -80,5 +97,13 @@ You can also access these machines via TeamViewer. The IDs for each machine are 
 
 `rodriguez 948196267`
 
+`singularity-0 182585292`
+
+`nine-tomorrows 347035860`
+
+`hal-9003 949631713`
+
+`singularity-1 336472541`
+
 ## Requesting Credentials
-TODO
+Please reach out to your immediate mentor/instructor/advisor to get credentials on the BWI lab machines.

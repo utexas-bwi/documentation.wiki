@@ -1,3 +1,5 @@
+**NOTE** this page is depreciated and will be deleted soon. It has moved to __https://kif.csres.utexas.edu__.
+
 The BWI Lab Machines are managed in-lab, and are not part of the cs main network. As such, your CS lab machine credentials will not work on the BWI lab machines. Please see *Requesting Credentials*. Once you have credentials, they will work on all BWI Lab Machines.
 
 ## ~~ IMPORTANT NOTES ~~

@@ -1,3 +1,5 @@
+### This information is out of date.  See the repo README file at https://github.com/utexas-bwi/bwi
+
 If ROS has not been installed on the robot you will have to first reference the instruction in the tutorial: [Installing our code-base on a machine](./Installing-our-code-base-on-a-machine) .
 
 ### Version 2

@@ -4,7 +4,7 @@
 
 To install the code base on one of the robots, then follow the following tutorial:
 
--   [[Installing our code-base on a robot]]
+-   [[Installing our code-base on a robot (OUT OF DATE)]]
 
 On every user account, you have to run the following tutorial to be able to use ROS
 

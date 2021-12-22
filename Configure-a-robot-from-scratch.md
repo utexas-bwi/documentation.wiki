@@ -1,11 +1,14 @@
 Install Ubuntu
 --------------
+### You will need:
+- a usb key
+- to be located on the UT network
 
 ### Initial Install from USB Key
 
-For ROS Indigo, use Ubuntu 14.04 Trusty. For ROS Kinetic, use Ubuntu 16.04 Xenial. They are all long-term support distributions. No others are recommended.
+Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).  The latest version tested with the bwi stack at the time of writing is Ubuntu 20.04.3 with the 5.15 kernel.
 
-Install Ubuntu in the usual manner.
+Note: For ROS Indigo, use Ubuntu 14.04 Trusty. For ROS Kinetic, use Ubuntu 16.04 Xenial. They are all long-term support distributions. No others are recommended.
 
 Don't connect to WiFi for the initial installation.
 
@@ -36,7 +39,9 @@ Add the Google Chrome and ROS repositores:
 Install some more packages:
 
     sudo apt-get update
-    sudo apt-get install emacs google-chrome-stable gnome-tweak-tool openssh-server terminator vim  git mercurial python-catkin-lint python-catkin-tools python-wstool sshfs subversion libtbb-dev
+    sudo apt-get install emacs google-chrome-stable gnome-tweak-tool openssh-server terminator vim  git mercurial python-catkin-lint python-catkin-tools python-wstool sshfs subversion libtbb-dev build-essential
+
+(add vs code to this list)
 
 Install the corresponding version of ROS. On Trusty:
 

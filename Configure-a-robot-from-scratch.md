@@ -6,7 +6,7 @@ Install Ubuntu
 
 ### Initial Install from USB Key
 
-Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).  The latest version tested with the bwi stack at the time of writing is Ubuntu 20.04.3 with the 5.15 kernel.
+Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).  The latest version tested with the bwi stack at the time of writing is Ubuntu 20.04.3 with the 5.13.0-30.33~20.04.1-generic 5.13.19 kernel.
 
 Note: For ROS Indigo, use Ubuntu 14.04 Trusty. For ROS Kinetic, use Ubuntu 16.04 Xenial. They are all long-term support distributions. No others are recommended.
 

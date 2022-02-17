@@ -8,9 +8,7 @@ Install Ubuntu
 
 Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).  The latest version tested with the bwi stack at the time of writing is Ubuntu 20.04.3 with the 5.13.0-30.33~20.04.1-generic 5.13.19 kernel.
 
-Note: For ROS Indigo, use Ubuntu 14.04 Trusty. For ROS Kinetic, use Ubuntu 16.04 Xenial. They are all long-term support distributions. No others are recommended.
-
-Don't connect to WiFi for the initial installation.
+Use Ubuntu LTS releases and don't connect to WiFi for the initial installation.
 
 Create the username **bwilab** with the correct password, and fill in the appropriate host name. If you need to make up a new one, pick an unused [Futurama character](https://en.wikipedia.org/wiki/Futurama#Characters).
 
@@ -18,13 +16,7 @@ Do *not* create user **bwi**, that is defined via LDAP.
 
 After initial installation completes, remove USB key and reboot.
 
-### Initial Wired Ethernet Connection
-
-To start with, connect an ethernet wire to a wall socket in the lab. Use that for most of the initial installation and configuration.
-
-After that, we will manually configure the wireless network, as described below.
-
-After reboot, log in as **bwilab**.
+After reboot, log in as **bwilab**, update the apt repository and upgrade packages with `sudo apt update && apt upgrade -y`.  You may need to restart your system.
 
 ### Add Some Useful Ubuntu Packages
 
@@ -39,27 +31,11 @@ Add the Google Chrome and ROS repositores:
 Install some more packages:
 
     sudo apt-get update
-    sudo apt-get install emacs google-chrome-stable gnome-tweak-tool openssh-server terminator vim  git mercurial python-catkin-lint python-catkin-tools python-wstool sshfs subversion libtbb-dev build-essential
+    sudo apt-get install emacs gnome-tweak-tool openssh-server terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential
 
 (add vs code to this list)
 
-Install the corresponding version of ROS. On Trusty:
-
-    sudo apt-get install ros-indigo-desktop-full
-
-On Xenial, do this instead:
-
-    sudo apt-get install ros-kinetic-desktop-full
-
-Set the login screen to allow explicit user names:
-
-    sudo vim /etc/lightdm/lightdm.conf
-
-Add these lines:
-
-    [SeatDefaults]
-    greeter-show-manual-login=true
-    greeter-hide-users=true
+The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu, use the bwi-docker image to install ROS.  Otherwise, you can install Melodic locally according to the ROS install documentation.
 
 ### Configure the bwilab account
 
@@ -79,68 +55,7 @@ Follow the client installation instructions to configure [[SmallDNS]].
 
 #### Wireless
 
-Install wpasupplicant:
-
-    sudo apt-get install wpasupplicant --yes
-
-Get the required WPA certificate:
-
-    sudo mkdir -p /etc/wpa/certs/
-    cd /etc/wpa/certs
-    sudo wget --no-check-certificate https://management.pna.utexas.edu/howto/dot1x/GeoTrust_Global_CA.cer
-
-Run `ifconfig` to figure out the name of the wireless interface. It is typically `wlan0`, but might be something else, like `wlan3`.
-
-    sudo vim /etc/network/interfaces
-
-Insert these lines, substituting the correct wireless interface for `wlan0`:
-
-    auto lo
-    iface lo inet loopback
-    auto wlan0
-    iface wlan0 inet dhcp
-      pre-up ifconfig wlan0 up
-      pre-up wpa_supplicant -iwlan0 -Dnl80211 -c/etc/wpa/wpa_supplicant.conf -B
-      post-down killall wpa_supplicant
-      post-down ifconfig wlan0 down
-
-On Xenial with the new Segway RMP 110's, that wifi stanza looks like this:
-
-````
-    auto wlp6s0
-    iface wlp6s0 inet dhcp
-        pre-up ifconfig wlp6s0 up
-        pre-up wpa_supplicant -iwlp6s0 -Dnl80211 -c/etc/wpa/wpa_supplicant.conf -B
-        post-down killall wpa_supplicant
-        post-down ifconfig wlp6s0 down
-````
-
-The wireless username and password changes every 6 months. Ask around for the latest one. Use them to configure the WPA supplicant configuration:
-
-     sudo vim /etc/wpa/wpa_supplicant.conf
-
-Insert these lines with `identity` and `password` set appropriately:
-
-````
-    fast_reauth=0
-    network={
-       ssid="utexas"
-       key_mgmt=WPA-EAP
-       eap=TTLS
-       ca_cert="/etc/wpa/certs/GeoTrust_Global_CA.cer"
-       subject_match="CN=dot1x.utexas.edu"
-       anonymous_identity="anonymous"
-       identity="username"
-       password="password"
-       phase2="auth=MSCHAPV2"
-    }
-````
-
-Reboot the machine and test that the wireless is connected. If the wireless does not work, run the following and try and make sense of the wpa_supplicant output (google is your friend):
-
-    sudo ifconfig <wireless-interface-name> down
-    sudo ifconfig <wireless-interface-name> up
-    sudo wpa_supplicant -i<wireless-interface-name> -Dnl80211 -c/etc/wpa/wpa_supplicant.conf
+Find the wireless interface mac address for the interface labelled `wlp...` in the result of the command `ip a`.  [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.
 
 #### Ethernet
 
@@ -200,7 +115,7 @@ You will see that there are several outputs which are connected. The HDMI is the
 
 Then, you will need to edit your grub file.
 
-    sudo vim /etc/default/grub
+    sudo nano /etc/default/grub
 
 Add the following line to the file in the GRUB_CMDLINE_LINUX line:
 

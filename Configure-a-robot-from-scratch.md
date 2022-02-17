@@ -55,7 +55,7 @@ Follow the client installation instructions to configure [[SmallDNS]].
 
 #### Wireless
 
-Find the wireless interface mac address for the interface labelled `wlp...` in the result of the command `ip a`.  [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.
+Find the wireless interface mac address for the interface labelled `wlp...` in the result of the command `ip a`.  [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.  After adding the new device to the wireless devices list, use the generated password to login to the utexas-iot wi-fi.
 
 #### Ethernet
 

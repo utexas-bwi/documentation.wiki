@@ -1,3 +1,5 @@
+# Do not use this method, it is out of date.  This article is preserved for documentation only, because this wiki does not have version control.
+
 Resetting the wireless password
 -------------------------------
 ## Current Method

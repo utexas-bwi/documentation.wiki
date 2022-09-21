@@ -40,7 +40,7 @@ Note: Access to these are further restricted. You need additional approval and c
 
 ## Remote Access
 
-There are two ways to access the lab machines remotely- secure shell and graphically through TeamViewer or AnyDesk.
+There are two ways to access the lab machines remotely- secure shell and graphically through TeamViewer or AnyDesk.  Please ask a lab admin for the TeamViewer and AnyDesk passwords - they will send them via UT Stache.  For ssh, you will need a LARG/BWI username and password - if you do not already have on, please request one from your lab admin.
 
 ### SSH
 You can ssh into any of the lab machines by using it's public address, e.g. 
@@ -79,6 +79,8 @@ You can also access these machines via TeamViewer. The IDs for each machine are 
 `hal-9003 284 502 343`
 
 `singularity-1 452 109 227`
+
+`commander-sigma 474613511`
 
 
 

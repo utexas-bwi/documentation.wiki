@@ -1,14 +1,14 @@
 Install Ubuntu
 --------------
 ### You will need:
-- a usb key
+- a usb drive
 - to be located on the UT network
 
-### Initial Install from USB Key
+### Initial Install from USB
 
-Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).  The latest version tested with the bwi stack at the time of writing is Ubuntu 20.04.3 with the 5.13.0-30.33~20.04.1-generic 5.13.19 kernel.
+Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).
 
-Use Ubuntu LTS releases and don't connect to WiFi for the initial installation.
+Use Ubuntu 18.04 LTS release and don't connect to WiFi for the initial installation.
 
 Create the username **bwilab** with the correct password, and fill in the appropriate host name. If you need to make up a new one, pick an unused [Futurama character](https://en.wikipedia.org/wiki/Futurama#Characters).
 
@@ -16,9 +16,23 @@ Do *not* create user **bwi**, that is defined via LDAP.
 
 After initial installation completes, remove USB key and reboot.
 
-After reboot, log in as **bwilab**, update the apt repository and upgrade packages with `sudo apt update && apt upgrade -y`.  You may need to restart your system.
+### Upgrade and Install Packages
 
-### Add Some Useful Ubuntu Packages
+After reboot, log in as **bwilab**, update the apt repository and upgrade packages with
+```
+sudo apt update && apt upgrade -y
+```
+You may need to restart your system to use all the device drivers properly.
+
+#### Install NVIDIA Drivers
+
+The easiest method for installing the NVIDIA graphics card divers is to use the Ubuntu Software & Updates application.  Choose this application from the applications list, and select the "Additional Drivers" tab.
+
+Choose "NVIDIA driver metapackage from nvidia-driver-*(proprietary, tested)".
+
+Then select the "Apply Changes" button to install and apply the selected drivers.  The NVIDIA drivers require restart and may also require accepting the MOK on secure boot.
+
+#### Add Some Useful Ubuntu Packages
 
 Add the Google Chrome and ROS repositores:
 
@@ -35,9 +49,22 @@ Install some more packages:
 
 (add vs code to this list)
 
-The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu, use the bwi-docker image to install ROS.  Otherwise, you can install Melodic locally according to the ROS install documentation.
+The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu OS, use the bwi-docker image.  Otherwise, you can install Melodic locally according to the ROS install documentation.
 
-### Configure the bwilab account
+#### Install CUDA Toolkit
+
+Version: CUDA Toolkit 11.8
+
+Visit https://developer.nvidia.com/cuda-downloads and enter the following configuration to get install instructions:
+```
+OS: Linux
+Architecture: x86_64
+Distribution: Ubuntu
+Version: 18.04
+Installer type: ded(local)
+```
+
+### Configure the bwilab user account
 
 For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
 
@@ -47,6 +74,7 @@ For the robot to have authorized access to the lab server: build, install, and c
 
 [The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
 
+
 ### Configure smallDNS
 
 Follow the client installation instructions to configure [[SmallDNS]].
@@ -55,7 +83,13 @@ Follow the client installation instructions to configure [[SmallDNS]].
 
 #### Wireless
 
-Find the wireless interface mac address for the interface labelled `wlp...` in the result of the command `ip a`.  [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.  After adding the new device to the wireless devices list, use the generated password to login to the utexas-iot wi-fi.
+Robots connect to the `utexas-iot` wifi network.  LARG lab uses a lab EID to manage devices and their passwords for this network.  If you are setting up a computer that was previously connected, then it likely already has a password assigned, which can be found at [network.utexas.edu](https://network.utexas.edu) and logging in with the LARG group EID.
+
+To add a new device, locate the computer's wifi interface mac address in the details for device named `wlp*` in the list provided by the following command:
+```
+ip a
+```
+[Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot wireless devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.  After adding the new device to the wireless devices list, use the generated password to login to the utexas-iot wi-fi.
 
 #### Ethernet
 
@@ -95,41 +129,8 @@ For machines with a Velodyne LIDAR attached, configure it on a separate port, fo
 
 -   [[Velodyne VLP-16 LIDAR]]
 
-### Special setup for HDPLEX H1.S motherboard for leela
 
-This motherboard supports multiple displays. It sends boot information to the wrong place unless you do these steps.
-
-#### Remove Ghost Monitor
-
-When utilizing this compact desktop build, a second ghost monitor may be connected and cause issues logging in.
-
-Check in the Display settings to verify that the ghost monitor is present.
-
-If the ghost monitor is present follow the following steps to remove it:
-
-First, you will need to determine the name for the output of the ghost monitor.
-
-    xrandr -q
-
-You will see that there are several outputs which are connected. The HDMI is the one for the monitor being used. Normally, there is another output called eDP-1 which is also connected. You have to note the name of this output.
-
-Then, you will need to edit your grub file.
-
-    sudo nano /etc/default/grub
-
-Add the following line to the file in the GRUB_CMDLINE_LINUX line:
-
-    GRUB_CMDLINE_LINUX="video=eDP-1:d"
-
-If your output is called like eDP-1-1, set video=eDP-1:d (setting video=eDP-1-1:d won't work).
-
-Then update your grub with the command:
-
-    sudo update-grub
-
-and reboot the system.
-
-Setup LDAP Client
+Setup LDAP Client for User Authentication
 -----------------
 
 LDAP stands for Lightweight Directory Access Protocol. We use it to share user and group identifiers within the lab.

@@ -1,4 +1,16 @@
-Install Ubuntu
+# Setting up a Robot from Scratch
+
+## Table of Contents:
+- [Install Ubuntu OS](#install-ubuntu-os)
+- [Install ROS](#install-ros)
+- [Install Graphics Drivers and Packages](#install-graphics-drivers-and-packages)
+- [Configure the bwilab User Account](#configure-the-bwilab-user-account)
+- [Configure Network Connections](#configure-network-connections)
+- [Setup the Wireguard VPN](#setup-the-wireguard-vpn)
+- [Setup LDAP User Authentication](#setup-ldap-user-authentication)
+
+
+## Install Ubuntu OS
 --------------
 ### You will need:
 - a usb drive
@@ -24,7 +36,28 @@ sudo apt update && apt upgrade -y
 ```
 You may need to restart your system to use all the device drivers properly.
 
-#### Install NVIDIA Drivers
+### Add Some Useful Ubuntu Packages
+
+Add the Google Chrome repositores:
+```
+    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add - 
+    sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >  /etc/apt/sources.list.d/google.list'
+```
+
+Install some more packages:
+
+    sudo apt-get update
+    sudo apt-get install emacs gnome-tweak-tool openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential
+
+## Install ROS
+
+The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu OS, use the bwi-docker image.  Otherwise, you can install Melodic locally according to the ROS install documentation:
+
+http://wiki.ros.org/melodic/Installation/Ubuntu
+
+## Install Graphics Drivers and Packages
+
+### Install NVIDIA Drivers
 
 The easiest method for installing the NVIDIA graphics card divers is to use the Ubuntu Software & Updates application.  Choose this application from the applications list, and select the "Additional Drivers" tab.
 
@@ -32,26 +65,8 @@ Choose "NVIDIA driver metapackage from nvidia-driver-*(proprietary, tested)".
 
 Then select the "Apply Changes" button to install and apply the selected drivers.  The NVIDIA drivers require restart and may also require accepting the MOK on secure boot.
 
-#### Add Some Useful Ubuntu Packages
 
-Add the Google Chrome and ROS repositores:
-
-    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add - 
-    sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >  /etc/apt/sources.list.d/google.list'
-
-    sudo apt-key adv --keyserver hkp://pool.sks-keyservers.net --recv-key 0xB01FA116
-    sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
-
-Install some more packages:
-
-    sudo apt-get update
-    sudo apt-get install emacs gnome-tweak-tool openssh-server terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential
-
-(add vs code to this list)
-
-The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu OS, use the bwi-docker image.  Otherwise, you can install Melodic locally according to the ROS install documentation.
-
-#### Install CUDA Toolkit
+### Install CUDA Toolkit
 
 Version: CUDA Toolkit 11.8
 
@@ -61,10 +76,10 @@ OS: Linux
 Architecture: x86_64
 Distribution: Ubuntu
 Version: 18.04
-Installer type: ded(local)
+Installer type: deb(local)
 ```
 
-### Configure the bwilab user account
+## Configure the bwilab user account
 
 For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
 
@@ -75,13 +90,9 @@ For the robot to have authorized access to the lab server: build, install, and c
 [The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
 
 
-### Configure smallDNS
+## Configure Network Connections
 
-Follow the client installation instructions to configure [[SmallDNS]].
-
-### Manually Configure Network
-
-#### Wireless
+### Wireless
 
 Robots connect to the `utexas-iot` wifi network.  LARG lab uses a lab EID to manage devices and their passwords for this network.  If you are setting up a computer that was previously connected, then it likely already has a password assigned, which can be found at [network.utexas.edu](https://network.utexas.edu) and logging in with the LARG group EID.
 
@@ -91,13 +102,13 @@ ip a
 ```
 [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot wireless devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.  After adding the new device to the wireless devices list, use the generated password to login to the utexas-iot wi-fi.
 
-#### Ethernet
+### Ethernet
 
 Finally, we may need to manually configure some Ethernet ports, depending on the devices attached.
 
 These are done using the graphical network manager, so it will be easy to switch back to wired Internet connection, if needed.
 
-##### Segway RMP 110 Base
+#### Segway RMP 110 Base (BWIbot V2s only)
 
 For the Ethernet-attached Segway bases:
 
@@ -111,7 +122,7 @@ In network manager, "Edit connections...", then select the correct "wired connec
 
 Select "require IPv4 addressing for this connection to complete".
 
-##### Hokuyo Laser
+#### Hokuyo Laser
 
 For an Ethernet-attached Hokuyo laser:
 
@@ -129,11 +140,45 @@ For machines with a Velodyne LIDAR attached, configure it on a separate port, fo
 
 -   [[Velodyne VLP-16 LIDAR]]
 
+## Setup the Wireguard VPN
 
-Setup LDAP Client for User Authentication
+The robots use the AMRL Wireguard VPN to communicate with other machines on the same virtual network.  This enables several things:
+- A specific IP assignment
+- Secure connection to the virtual network
+- Communication with robofleet_server and other robofleet_clients, including the web client at https://robofleet.csres.utexas.edu 
+
+1. Install wireguard and tools:
+```
+sudo apt-get install wireguard wireguard-tools
+```
+
+2. Find the config file and public and private keys for the machine on UT Box and save them in (requires sudo access):
+```
+/etc/wireguard/
+```
+
+3. Start the wireguard interface with
+```
+sudo wg-quick up wg0
+```
+
+4. Check that the machine has successfully connected to the AMRL server with
+```
+ping (the server ip)
+```
+you should receive a response
+
+5. Make VPN connection come up on boot:
+```
+sudo systemctl enable wg-quick@wg0
+```
+
+
+
+## Setup LDAP User Authentication
 -----------------
 
-LDAP stands for Lightweight Directory Access Protocol. We use it to share user and group identifiers within the lab.
+LDAP stands for Lightweight Directory Access Protocol. We use it to share user and group identifiers within the lab.  We maintain an LDAP server that serves authentication to LDAP client machines so that lab members may login to any client machine with their own username and password.  As such, robots are setup as LDAP clients.
 
 ### Install Packages
 
@@ -232,42 +277,8 @@ Or, something similar.
 
 Logout using ^D or exit.
 
-Set up SendMail SMTP Client
----------------------------
 
-This step sets up a diagnostic emailer that allows the robot to state its current status. It is preferable that this is setup and working.
-
-### Setup Workspace and CodeBase
-
-This is briefly described in Test Robot Installation section and won't be repeated here.
-
-### Run the Configuration Script
-
-Inside your workspace, navigate to the segbot_sensors package. Within the root of this directory will be the script file 'sendmail_configure.sh'.
-
-Execute this in a terminal with:
-
-    roscd segbot_sensors
-    sudo sh sendmail_configure.sh
-
-It will query you for an email and password. This step is required for secure storage of the BWI email credentials -
-
-email: utexas.bwi@gmail.com
-password: **Ask around for this password**
-
-Note: ONLY the 'official' BWI gmail account should be entered here, NOT your own personal email.
-
-### Test the Sendmail Client
-
-The script will run, possibly taking several minutes. Once completed, you can test the sendmail client to ensure that it has been setup correctly with the following command:
-
-    echo "Just testing my sendmail gmail relay" | mail -s "Sendmail Client Test" your.personal.email@company.com
-
-If successful, you should receive an email from the official BWI Gmail account at the email address you replaced with 'your.personal.email@company.com'.
-
-If unsuccessful, please open a github issue.
-
-Test Robot Installation
+### Test Robot Installation
 -----------------------
 
 Create a workspace, then install and build our core software as described here:

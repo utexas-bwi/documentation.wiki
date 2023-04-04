@@ -20,7 +20,7 @@
 
 Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).
 
-Use Ubuntu 18.04 LTS release and don't connect to WiFi for the initial installation.
+Use Ubuntu 22.04 LTS release.
 
 Create the username **bwilab** with the correct password, and fill in the appropriate host name. If you need to make up a new one, pick an unused [Futurama character](https://en.wikipedia.org/wiki/Futurama#Characters).
 

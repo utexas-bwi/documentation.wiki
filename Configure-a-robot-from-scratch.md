@@ -302,9 +302,9 @@ Logout using ^D or exit.
 
 ### Setup BWI docker
 
-Running the BWI stack is possible on Ubuntu 22.04 LTS using the [bwi-docker]() package.  This running the basic demo also requires a postgres database, which is also a docker container.  To setup, install [postgres_docker](https://github.com/utexas-bwi/postgres_docker), populate it with data, and set it to start on the postgres server on computer start.
+Running the BWI stack is possible on Ubuntu 22.04 LTS using the [bwi-docker]() package.  Running the basic visit doors demo requires a postgres database, which is also a docker container.  To setup, install [postgres_docker](https://github.com/utexas-bwi/postgres_docker), populate it with data, and create a service to start the postgres server on boot.  The server will run in the background and any users on the machine can access it from their own bwi-docker instance.
 
-Follow the instructions on the linked repo readme files to install and setup your containers.  Then, install the services with:
+Follow the instructions on the linked repo readme files to install and setup your containers.  Then, setup the services with:
 ```
 sudo cp ~/postgres_docker/services/start-postgres.sh /usr/sbin/
 sudo cp ~/postgres_docker/main/services/start-postgres.service /etc/systemd/system/

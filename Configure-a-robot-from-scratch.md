@@ -28,9 +28,20 @@ Do *not* create user **bwi**, that is defined via LDAP.
 
 After initial installation completes, remove USB key and reboot.
 
+
+## Configure the bwilab user account
+
+For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
+
+    sudo usermod -aG dialout bwilab
+
+For the robot to have authorized access to the lab server: build, install, and configure the "bwi_lab" repository. You *must* be logged in as "bwilab" for this step.
+
+[The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
+
 ### Upgrade and Install Packages
 
-After reboot, log in as **bwilab**, update the apt repository and upgrade packages with
+Update the apt repository and upgrade packages with
 ```
 sudo apt update && sudo apt upgrade -y
 ```
@@ -82,16 +93,12 @@ Version: 22.04
 Installer type: deb(local)
 ```
 
-## Configure the bwilab user account
+## Install Docker Packages
 
-For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
+- Install Docker with docker compose according to the [official instructions](https://docs.docker.com/engine/install/ubuntu/) for Ubuntu 22.04.
+- Install Nvidia Docker Container Toolkit according to the [official instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) for Ubuntu 22.04.
 
-    sudo usermod -aG dialout bwilab
-
-For the robot to have authorized access to the lab server: build, install, and configure the "bwi_lab" repository. You *must* be logged in as "bwilab" for this step.
-
-[The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
-
+- Be sure to follow the [post-installation step](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for creating a docker group and adding users to it.
 
 ## Configure Network and Device Connections
 
@@ -292,6 +299,26 @@ Give the correct password. Verify the home directory, and group memberships:
 Or, something similar.
 
 Logout using ^D or exit.
+
+### Setup BWI docker
+
+Running the BWI stack is possible on Ubuntu 22.04 LTS using the [bwi-docker]() package.  This running the basic demo also requires a postgres database, which is also a docker container.  To setup, install [postgres_docker](https://github.com/utexas-bwi/postgres_docker), populate it with data, and set it to start on the postgres server on computer start.
+
+Follow the instructions on the linked repo readme files to install and setup your containers.  Then, install the services with:
+```
+sudo cp ~/postgres_docker/services/start-postgres.sh /usr/sbin/
+sudo cp ~/postgres_docker/main/services/start-postgres.service /etc/systemd/system/
+```
+
+Make the start-postgres.sh script executable:
+```
+sudo chmod +x /usr/sbin/start-postgres.sh
+```
+Enable the service on startup:
+```
+sudo systemctl enable start-postgres.service
+```
+
 
 
 ### Test Robot Installation

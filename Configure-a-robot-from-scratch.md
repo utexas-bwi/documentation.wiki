@@ -70,7 +70,7 @@ Then select the "Apply Changes" button to install and apply the selected drivers
 
 Version: CUDA Toolkit 11.8
 
-Visit https://developer.nvidia.com/cuda-downloads and enter the following configuration to get install instructions:
+Visit https://developer.nvidia.com/cuda-11-8-0-download-archive and enter the following configuration to get install instructions:
 ```
 OS: Linux
 Architecture: x86_64

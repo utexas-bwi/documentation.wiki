@@ -29,7 +29,7 @@ Do *not* create user **bwi**, that is defined via LDAP.
 After initial installation completes, remove USB key and reboot.
 
 
-## Configure the bwilab user account
+### Configure the bwilab user account
 
 For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
 

@@ -32,28 +32,31 @@ After initial installation completes, remove USB key and reboot.
 
 After reboot, log in as **bwilab**, update the apt repository and upgrade packages with
 ```
-sudo apt update && apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 ```
 You may need to restart your system to use all the device drivers properly.
 
 ### Add Some Useful Ubuntu Packages
 
-Add the Google Chrome repositores:
-```
-    wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add - 
-    sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >  /etc/apt/sources.list.d/google.list'
-```
-
 Install some more packages:
+```
+sudo apt-get update
+sudo apt-get install emacs gnome-tweaks openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential software-properties-common apt-transport-https wget
+```
+Install Visual Studio Code:
 
-    sudo apt-get update
-    sudo apt-get install emacs gnome-tweak-tool openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential
-
-## Install ROS
-
-The latest supported version of ROS is Melodic which works best on Ubuntu 18.04.  If using a newer version of Ubuntu OS, use the bwi-docker image.  Otherwise, you can install Melodic locally according to the ROS install documentation:
-
-http://wiki.ros.org/melodic/Installation/Ubuntu
+Import the GPG key provided by Microsoft to verify the package integrity. Enter:
+```
+wget -q https://packages.microsoft.com/keys/microsoft.asc -O- | sudo apt-key add -
+```
+Add the Visual Studio Code repository to your system:
+```
+sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
+```
+After enabling the repository, install vscode by running:
+```
+sudo apt install code
+```
 
 ## Install Graphics Drivers and Packages
 
@@ -61,7 +64,7 @@ http://wiki.ros.org/melodic/Installation/Ubuntu
 
 The easiest method for installing the NVIDIA graphics card divers is to use the Ubuntu Software & Updates application.  Choose this application from the applications list, and select the "Additional Drivers" tab.
 
-Choose "NVIDIA driver metapackage from nvidia-driver-*(proprietary, tested)".
+Choose "NVIDIA driver metapackage from nvidia-driver-<2nd-latest-version>(proprietary)".
 
 Then select the "Apply Changes" button to install and apply the selected drivers.  The NVIDIA drivers require restart and may also require accepting the MOK on secure boot.
 
@@ -75,7 +78,7 @@ Visit https://developer.nvidia.com/cuda-11-8-0-download-archive and enter the fo
 OS: Linux
 Architecture: x86_64
 Distribution: Ubuntu
-Version: 18.04
+Version: 22.04
 Installer type: deb(local)
 ```
 
@@ -83,14 +86,14 @@ Installer type: deb(local)
 
 For "bwilab" to be able to run the robot, it must belong to the "dialout" group:
 
-    sudo usermod -a -G dialout bwilab
+    sudo usermod -aG dialout bwilab
 
 For the robot to have authorized access to the lab server: build, install, and configure the "bwi_lab" repository. You *must* be logged in as "bwilab" for this step.
 
 [The instructions are here.](https://github.com/utexas-bwi/bwi_lab/blob/master/README.md)
 
 
-## Configure Network Connections
+## Configure Network and Device Connections
 
 ### Wireless
 
@@ -102,13 +105,27 @@ ip a
 ```
 [Add the device](https://ut.service-now.com/kb_view.do?sys_kb_id=c9906931dbcfe3c8ce59c19115961925) to the LARG group utexas-iot wireless devices.  If you do not know the password for LARG utexas-iot devices, ask a Research Engineer or lab faculty to share the credentials over the UT Stache password manager.  After adding the new device to the wireless devices list, use the generated password to login to the utexas-iot wi-fi.
 
+### USB devices
+
+Setup udev rules for usb devices:
+```
+sudo wget -P /etc/udev/rules.d/ https://raw.githubusercontent.com/utexas-bwi/segbot_bringup/main/udev/99-hokuyo.rules && \
+sudo wget -P /etc/udev/rules.d/ https://raw.githubusercontent.com/utexas-bwi/segbot_bringup/main/udev/10-kinova-arm.rules && \
+sudo wget -P /etc/udev/rules.d/ https://raw.githubusercontent.com/utexas-bwi/segbot_bringup/main/udev/99-arduino.rules && \
+sudo wget -P /etc/udev/rules.d/ https://raw.githubusercontent.com/utexas-bwi/segbot_bringup/main/udev/99-segway_rmp.rules
+```
+Reboot or run
+```
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
 ### Ethernet
 
 Finally, we may need to manually configure some Ethernet ports, depending on the devices attached.
 
 These are done using the graphical network manager, so it will be easy to switch back to wired Internet connection, if needed.
 
-#### Segway RMP 110 Base (BWIbot V2s only)
+#### Segway RMP 110 Base (BWIbot V4s only)
 
 For the Ethernet-attached Segway bases:
 
@@ -152,7 +169,7 @@ The robots use the AMRL Wireguard VPN to communicate with other machines on the 
 sudo apt-get install wireguard wireguard-tools
 ```
 
-2. Find the config file and public and private keys for the machine on UT Box and save them in (requires sudo access):
+2. Find the config file and public and private keys for the machine on UT Box and save them in the directory below (requires sudo access).  To create a new config, edit `/etc/wireguard/wg0.conf` using the settings in the AMRL github [amrl-documentation](https://github.com/ut-amrl/amrl-documentation/blob/master/computers/wireguard-vpn.md#configuring-wireguard-client-ubuntu) repo.:
 ```
 /etc/wireguard/
 ```
@@ -172,7 +189,6 @@ you should receive a response
 ```
 sudo systemctl enable wg-quick@wg0
 ```
-
 
 
 ## Setup LDAP User Authentication
@@ -281,15 +297,6 @@ Logout using ^D or exit.
 ### Test Robot Installation
 -----------------------
 
-Create a workspace, then install and build our core software as described here:
+Install [bwi-docker](https://github.com/utexas-bwi/bwi-docker) and run the visit doors demo.
 
-* https://github.com/utexas-bwi/bwi/blob/master/README.md
-
-Source the workspace, and install our custom UDEV rules:
-
-    source ~/catkin_ws/devel/setup.bash
-    rosrun segbot_bringup udev_install
-
-Then reboot.
-
-After that, login again and run the basic tests, as described here: [[Segbot Regression Testing]]
+You may also run the basic tests, as described here: [[Segbot Regression Testing]]

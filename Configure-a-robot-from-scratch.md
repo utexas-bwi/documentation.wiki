@@ -98,7 +98,24 @@ Installer type: deb(local)
 - Install Docker with docker compose according to the [official instructions](https://docs.docker.com/engine/install/ubuntu/) for Ubuntu 22.04.
 - Install Nvidia Docker Container Toolkit according to the [official instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) for Ubuntu 22.04.
 
-- Be sure to follow the [post-installation step](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for creating a docker group and adding users to it.
+If you encounter an error about mismatched NVIDIA drivers, it is most likely that the runtime driver has not updated to the latest package installation version.  You can verify this by checking that the versions match from the two commands below.  The solution is to simply reboot and do the container runtime configuration again.
+
+Verify the output of these match:
+```
+cat /proc/driver/nvidia/version # the loaded kernel version
+
+dpkg -l | grep nvidia-driver # the installed version
+```
+
+Redo the runtime configuration steps and verify by running nvidia-smi in the sample cuda container:
+```
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker
+
+sudo docker run --rm --runtime=nvidia --gpus all nvidia/cuda:11.6.2-base-ubuntu20.04 nvidia-smi
+```
+
+- Lastly, follow the [post-installation step](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user) for creating a docker group and adding users to it.
 
 ## Configure Network and Device Connections
 

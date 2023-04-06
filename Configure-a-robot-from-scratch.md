@@ -279,6 +279,7 @@ Restart the service for these changes to be implemented:
 
     sudo /etc/init.d/nscd restart
 
+
 ### Test LDAP
 
 Login using your own LDAP user account:
@@ -299,6 +300,18 @@ Give the correct password. Verify the home directory, and group memberships:
 Or, something similar.
 
 Logout using ^D or exit.
+
+### Update snaps permissions for LDAP users
+Make snap packages available to LDAP users by adding the LDAP home directories to apparmor:
+```
+sudo dpkg-reconfigure apparmor
+```
+
+When prompted enter this in the "Additional home directory locations" field:
+```
+/home/users/
+```
+You will need to reboot for the change to take effect.
 
 ### Setup BWI docker
 

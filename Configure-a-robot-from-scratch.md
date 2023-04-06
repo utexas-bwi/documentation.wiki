@@ -96,7 +96,7 @@ Installer type: deb(local)
 ## Install Docker Packages
 
 - Install Docker with docker compose according to the [official instructions](https://docs.docker.com/engine/install/ubuntu/) for Ubuntu 22.04.
-- Install Nvidia Docker Container Toolkit according to the [official instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) for Ubuntu 22.04.
+- Install Nvidia Docker Container Toolkit according to the [official instructions](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#setting-up-nvidia-container-toolkit) for Ubuntu 22.04.  Be sure you are following the section for installing the package `nvidia-container-toolkit`.
 
 If you encounter an error about mismatched NVIDIA drivers, it is most likely that the runtime driver has not updated to the latest package installation version.  You can verify this by checking that the versions match from the two commands below.  The solution is to simply reboot and do the container runtime configuration again.
 

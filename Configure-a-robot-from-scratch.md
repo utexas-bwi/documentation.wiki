@@ -217,88 +217,92 @@ sudo systemctl enable wg-quick@wg0
 LDAP stands for Lightweight Directory Access Protocol. We use it to share user and group identifiers within the lab.  We maintain an LDAP server that serves authentication to LDAP client machines so that lab members may login to any client machine with their own username and password.  As such, robots are setup as LDAP clients.
 
 ### Install Packages
-
-    sudo apt-get install libnss-ldapd libpam-ldap nscd
-
+```
+sudo apt-get install libnss-ldapd libpam-ldap nscd
+```
 You will be asked some configuration questions. Answer them carefully. 
 
 For LDAP: Set the server URI to:
-
-    ldap://nixons-head.csres.utexas.edu/bwildapadmin
-
+```
+ldap://nixons-head.csres.utexas.edu/bwildapadmin
+```
 *Make sure it's not “ldapi:”.*
 
 Set the server LDAP search base to:
-
-    dc=nixons-head,dc=csres,dc=utexas,dc=edu
-
+```
+dc=nixons-head,dc=csres,dc=utexas,dc=edu
+```
 For **libnss-ldapd** configuration, select: “group”, “passwd”, and “shadow”.
+If you have any trouble adding the group, passwd and shadow selections, you can also make them afterward by editing `/etc/nsswitch.conf` and adding `ldap` to the end of each matching line.
 
 Set the LDAP version to 3.
 
 Again, set the server URI to:
-
-    ldap://nixons-head.csres.utexas.edu/bwildapadmin
-
+```
+ldap://nixons-head.csres.utexas.edu/bwildapadmin
+```
 And again, set the distinguished name of the search base:
-
-    dc=nixons-head,dc=csres,dc=utexas,dc=edu
+```
+dc=nixons-head,dc=csres,dc=utexas,dc=edu
+```
 
 Make local root Database admin: Yes
 
 Does the LDAP database require login? No
 
 LDAP account for root:
-
-    cn=admin,dc=nixons-head,dc=csres,dc=utexas,dc=edu
-
+```
+cn=admin,dc=nixons-head,dc=csres,dc=utexas,dc=edu
+```
 Set the LDAP root account password to the appropriate value.
 
 If you make a mistake and need to change a value, go through the menu again by issuing this command:
-
-    sudo dpkg-reconfigure ldap-auth-config
-
+```
+sudo dpkg-reconfigure ldap-auth-config
+```
 ### Configure LDAP
 
 Edit the /etc/ldap.conf file:
+```
+sudo vim /etc/ldap.conf
+```
+```
+# Make sure local logins still work, even when networking
+# is disabled for some reason (e.g. while booting).
+timelimit 120
+bind_timelimit 120
+idle_timelimit 3600
+# This leads to a delay of 124 seconds (4+8+16+32+64=124)
+# per lookup if the server is not available.
+nss_reconnect_tries 5         # no. of times to double the sleep time
+nss_reconnect_sleeptime 4     # initial sleep value
+nss_reconnect_maxsleeptime 64 # max sleep value to cap at
+nss_reconnect_maxconntries 2  # how many tries before sleeping
 
-    sudo vim /etc/ldap.conf
-
-    # Make sure local logins still work, even when networking
-    # is disabled for some reason (e.g. while booting).
-    timelimit 120
-    bind_timelimit 120
-    idle_timelimit 3600
-    # This leads to a delay of 124 seconds (4+8+16+32+64=124)
-    # per lookup if the server is not available.
-    nss_reconnect_tries 5         # no. of times to double the sleep time
-    nss_reconnect_sleeptime 4     # initial sleep value
-    nss_reconnect_maxsleeptime 64 # max sleep value to cap at
-    nss_reconnect_maxconntries 2  # how many tries before sleeping
-
+```
 Make sure there is a final newline at the end.
 
 Edit the /etc/pam.d/common-session file:
-
-    sudo vim /etc/pam.d/common-session
-
+```
+sudo vim /etc/pam.d/common-session
+```
 Before the "session optional pam_ldap.so" line, add this:
-
-    session required    pam_mkhomedir.so skel=/etc/skel umask=0022
-
+```
+session required    pam_mkhomedir.so skel=/etc/skel umask=0022
+```
 This will create a home directory on the client machine when an LDAP user logs in who does not have a home directory.
 
 Restart the service for these changes to be implemented:
-
-    sudo /etc/init.d/nscd restart
-
+```
+sudo /etc/init.d/nscd restart
+```
 
 ### Test LDAP
 
 Login using your own LDAP user account:
-
-    ssh joq@localhost
-
+```
+ssh joq@localhost
+```
 Give the correct password. Verify the home directory, and group memberships:
 
     $ id

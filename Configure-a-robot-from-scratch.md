@@ -58,7 +58,7 @@ wget -q https://packages.microsoft.com/keys/microsoft.asc -O- | sudo apt-key add
 Add the Visual Studio Code repository to your system:
 ```
 sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
-
+```
 Add the vcs-tool repo:
 ```
 curl -s https://packagecloud.io/install/repositories/dirk-thomas/vcstool/script.deb.sh | sudo bash
@@ -341,8 +341,8 @@ Running the BWI stack is possible on Ubuntu 22.04 LTS using the [bwi-docker](htt
 
 Follow the instructions on the linked repo readme files to install and setup your containers.  Then, setup the services with:
 ```
-sudo cp ~/postgres_docker/services/start-postgres.sh /usr/sbin/
-sudo cp ~/postgres_docker/main/services/start-postgres.service /etc/systemd/system/
+sudo cp ~/postgres_docker/services/start-postgres.sh /usr/sbin/ && \
+sudo cp ~/postgres_docker/services/start-postgres.service /etc/systemd/system/
 ```
 
 Make the start-postgres.sh script executable:

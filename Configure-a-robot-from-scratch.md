@@ -58,11 +58,16 @@ wget -q https://packages.microsoft.com/keys/microsoft.asc -O- | sudo apt-key add
 Add the Visual Studio Code repository to your system:
 ```
 sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
+
+Add the vcs-tool repo:
 ```
-After enabling the repository, install vscode and other generally useful packages by running:
+curl -s https://packagecloud.io/install/repositories/dirk-thomas/vcstool/script.deb.sh | sudo bash
+
+```
+After enabling the repositories, install vscode and other useful packages by running:
 ```
 sudo apt update && \
-sudo apt install code emacs gnome-tweaks openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential software-properties-common apt-transport-https wget
+sudo apt install code emacs gnome-tweaks openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential software-properties-common apt-transport-https wget python3-vcstool
 ```
 
 ## Install Graphics Drivers and Packages

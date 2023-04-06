@@ -49,12 +49,7 @@ You may need to restart your system to use all the device drivers properly.
 
 ### Add Some Useful Ubuntu Packages
 
-Install some more packages:
-```
-sudo apt-get update
-sudo apt-get install emacs gnome-tweaks openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential software-properties-common apt-transport-https wget
-```
-Install Visual Studio Code:
+Add Visual Studio Code repo:
 
 Import the GPG key provided by Microsoft to verify the package integrity. Enter:
 ```
@@ -64,9 +59,10 @@ Add the Visual Studio Code repository to your system:
 ```
 sudo add-apt-repository "deb [arch=amd64] https://packages.microsoft.com/repos/vscode stable main"
 ```
-After enabling the repository, install vscode by running:
+After enabling the repository, install vscode and other generally useful packages by running:
 ```
-sudo apt install code
+sudo apt update && \
+sudo apt install code emacs gnome-tweaks openssh-server openssh-client terminator vim nano git mercurial sshfs subversion libtbb-dev build-essential software-properties-common apt-transport-https wget
 ```
 
 ## Install Graphics Drivers and Packages

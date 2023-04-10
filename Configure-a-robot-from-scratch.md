@@ -299,7 +299,7 @@ This will create a home directory on the client machine when an LDAP user logs i
 
 Restart the service for these changes to be implemented:
 ```
-sudo /etc/init.d/nscd restart
+sudo systemctl restart nscd
 ```
 
 ### Test LDAP

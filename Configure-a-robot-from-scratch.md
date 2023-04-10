@@ -21,6 +21,8 @@
 Install Ubuntu according to the [official instructions](https://ubuntu.com/tutorials/install-ubuntu-desktop#1-overview).
 
 Use Ubuntu 22.04 LTS release.
+* Set up disk encryption ("Advanced options" under "Erase disk and install Ubuntu" - use the appropriate password).
+* If you're required to set up secure boot, you can use any password for that; that password is only used during installation ([ref](https://unix.stackexchange.com/a/679717)). You'll enter that password under the "Enroll MOK" option after you reboot the first time and then you no longer need it.
 
 Create the username **bwilab** with the correct password, and fill in the appropriate host name. If you need to make up a new one, pick an unused [Futurama character](https://en.wikipedia.org/wiki/Futurama#Characters).
 

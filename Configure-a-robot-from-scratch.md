@@ -349,7 +349,7 @@ sudo cp ~/postgres_docker/services/start-postgres.service /etc/systemd/system/
 
 Make the start-postgres.sh script executable:
 ```
-sudo chmod +x /usr/sbin/start-postgres.sh
+sudo chmod u+x /usr/sbin/start-postgres.sh
 ```
 Enable the service on startup:
 ```

@@ -1,6 +1,8 @@
 
 The BWI Lab Machines are managed in-lab, and are not part of the cs main network. As such, your CS lab machine credentials will not work on the BWI lab machines. Please see *Requesting Credentials*. Once you have credentials, they will work on all BWI Lab Machines.
 
+If you are looking for how to access the LARG compute cluster learning nodes, those machines are managed by CS Help.  Contact help@cs.utexas.edu to gain access to LARG learning nodes on the CS managed compute cluster.
+
 ## Who manages lab machines:
 - Corrie Van Sice
 - Keith Fritz

@@ -47,3 +47,9 @@ docker run hello-world
 ```
 
 You should see the output from above.  If you are still having issues, contact your system admin.
+
+## Notes about using Rootless Mode
+
+Note that when running in rootless mode, images will be stored locally, and you will not have access to the system docker images.  As such, be diligent about removing old images when you no longer need them, as some can take up quite a bit of space.  Also, backup important images to DockerHub or to your own storage media.
+
+Also, some privileged ports will be unavailable to rootless containers and some features are unavailable.  See the Known Limitations in the Docker rootless mode documentation https://docs.docker.com/engine/security/rootless/#known-limitations .

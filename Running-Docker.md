@@ -1,5 +1,7 @@
 Lab machines should have Docker installed.  If Docker does not appear to be installed, contact your system admin to install it.
 
+## When the machine allows users in the docker group
+
 Some machines are configured to allow users to run docker who do not have sudo permissions.  Test that you can run docker without sudo with
 ```
 docker run hello-world
@@ -29,6 +31,8 @@ For more examples and ideas, visit:
 ```
 
 If instead, you receive a permission denied error, either you admin needs to add your user to the docker group, or the machine is not configured to allow unprivileged users.
+
+## Docker Rootless Mode
 
 As an alternative you can run docker in rootless mode.  To do so, an admin will have needed to install some tools with
 ```

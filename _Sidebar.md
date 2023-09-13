@@ -1,2 +1,3 @@
 * [[Software]]
 * [[Hardware]]
+* [[Lab Compute]]

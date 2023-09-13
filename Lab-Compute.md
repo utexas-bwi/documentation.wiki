@@ -37,7 +37,7 @@ drperceptron
 ### System
 Updated 09/13/2023
 
-| Config | Version |
+| Component | Version |
 | --- | --- |
 | Ubuntu OS | 22.04 |
 | NVIDIA driver | 525 |
@@ -54,7 +54,7 @@ Updated 09/13/2023
 ## Configuration drperceptron
 
 ### System
-| Config | Version |
+| Component | Version |
 | --- | --- |
 
 ### Hardware

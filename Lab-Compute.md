@@ -28,9 +28,6 @@ ssh <username>@<machine name>.csres.utexas.edu
 
 Your public ssh key will be located in the file `~/.ssh/authorized_keys` on the remote computer.
 
-commander-sigma
-dr-light
-drperceptron
 
 ## Configuration commander-sigma, dr-light
 

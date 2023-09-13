@@ -37,19 +37,28 @@ drperceptron
 ### System
 Updated 09/13/2023
 
-Ubuntu 22.04
-NVIDIA driver 525
-CUDA developer toolkit 11.5
-CuDNN 8.9.4
-ROS2 Humble
+| Config | Version |
+| --- | --- |
+| Ubuntu OS | 22.04 |
+| NVIDIA driver | 525 |
+| CUDA toolkit | 11.5 |
+| CuDNN | 8.9.4 |
+| ROS | ROS2 Humble |
 
 ### Hardware:
-Graphics: 4x NVIDIA GeForce RTX 2080
-CPU: AMD Ryzen Threadripper 3970X 32-Core Processor
+| Device | Model |
+| --- | --- |
+| GPS(s) | 4x NVIDIA GeForce RTX 2080 |
+| CPU | AMD Ryzen Threadripper 3970X 32-Core Processor |
 
-## Configuration dr-light
+## Configuration drperceptron
 
 ### System
+| Config | Version |
+| --- | --- |
 
 ### Hardware
-
+| Device | Model |
+| --- | --- |
+| GPS(s) | 2x |
+| CPU |  |

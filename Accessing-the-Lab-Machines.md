@@ -5,7 +5,6 @@ If you are looking for how to access the LARG compute cluster learning nodes, th
 
 ## Who manages lab machines:
 - Corrie Van Sice
-- Keith Fritz
 - Justin Hart
 
 ## ~~ IMPORTANT NOTES ~~

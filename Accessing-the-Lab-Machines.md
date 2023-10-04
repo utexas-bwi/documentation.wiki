@@ -9,7 +9,7 @@ If you are looking for how to access the LARG compute cluster learning nodes, th
 - Justin Hart
 
 ## ~~ IMPORTANT NOTES ~~
-1) The Lab Machines are NOT to be rebooted or shutdown. They are all encrypted and a password is required to boot the machines up. This password must be entered in-person. Thus, if a machine is shut down, expect delays, since access will be cut off until a lab member is on-site.
+1) The Lab Machines are NOT to be rebooted or shutdown. They are all encrypted and a password is required to boot the machines. This password must be entered in-person. So, if a machine is shut down, expect delays, since access will be cut off until a lab member is on-site.
 
 2) Do not make global changes to packages. This means changes to common (i.e. all users depend or use them) packages such as `opencv` `cuda` `drivers of any kind` `python`, etc. If you need to make these changes for your own use, the correct way to do it is to make the change for your-user only. This can be done by installing new packages to `~/.local` and adding them to your `$PATH` manually.
 
@@ -21,8 +21,6 @@ We have several 'classes' of Lab Machine. There are all accessible as public hos
 ### GPU
 ozil,
 modric,
-rodriguez,
-lukaku,
 kane
 
 ### Dual GPU
@@ -47,8 +45,8 @@ You can ssh into any of the lab machines by using it's public address, e.g.
 SSH access is restricted to those on the UT network or those that have their private keys installed on the host. In either case, you will need to get onto the UT VPN (either for access, or to initially install your keys). You can read more about this [here](https://www.cs.utexas.edu/facilities-documentation/ssh-keys-cs-mac-and-linux).
 
 
-### Teamviewer
-You can also access these machines via TeamViewer. The IDs for each machine are listed below:
+### TeamViewer
+You can also access these machines via TeamViewer. The password is at http://stache.utexas.edu under the entry "BWI Teamviewer."  If you do not have this entry in your account, please email/slack a lab admin.  The IDs for each machine are listed below:
 
 | Machine Name | ID |
 | --- | --- |

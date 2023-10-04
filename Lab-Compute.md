@@ -37,9 +37,9 @@ Updated 09/13/2023
 | Component | Version |
 | --- | --- |
 | Ubuntu OS | 22.04 |
-| NVIDIA driver | 525 |
-| CUDA toolkit | 11.5 |
-| CuDNN | 8.9.4 |
+| NVIDIA driver | 535 |
+| CUDA toolkit | 11.8 |
+| CuDNN | 8.9.5 |
 | ROS | ROS2 Humble |
 
 ### Hardware:
@@ -53,6 +53,11 @@ Updated 09/13/2023
 ### System
 | Component | Version |
 | --- | --- |
+| Ubuntu OS | 22.04 |
+| NVIDIA driver | 535 |
+| CUDA toolkit | 11.8 |
+| CuDNN | 8.9.5 |
+| ROS | ROS2 Humble |
 
 ### Hardware
 | Device | Model |

@@ -18,17 +18,6 @@ If you are looking for how to access the LARG compute cluster learning nodes, th
 
 We have several 'classes' of Lab Machine. There are all accessible as public hostnames at `HOSTNAME.csres.utexas.edu`
 
-### GPU
-ozil,
-modric,
-kane
-
-### Dual GPU
-singularity-0, 
-singularity-1,
-hal-9003
-nine-tomorrows
-
 ### Deep Learning Nodes
 dr-perceptron, dr-light, commander-sigma
 

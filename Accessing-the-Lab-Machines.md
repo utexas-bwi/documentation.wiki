@@ -47,5 +47,15 @@ You can ssh into any of the lab machines by using it's public address, e.g.
 SSH access is restricted to those on the UT network or those that have their private keys installed on the host. In either case, you will need to get onto the UT VPN (either for access, or to initially install your keys). You can read more about this [here](https://www.cs.utexas.edu/facilities-documentation/ssh-keys-cs-mac-and-linux).
 
 
+### Teamviewer
+You can also access these machines via TeamViewer. The IDs for each machine are listed below:
+
+| Machine Name | ID |
+| --- | --- |
+| `drperceptron` | 1 043 218 977 |
+| `commander-sigma` |  |
+| `dr-light` |  |
+
+
 ## Requesting Credentials
 Please reach out to your immediate mentor/instructor/advisor to get credentials on the BWI lab machines.

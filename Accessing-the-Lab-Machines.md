@@ -52,7 +52,7 @@ You can also access these machines via TeamViewer. The password is at http://sta
 | --- | --- |
 | `drperceptron` | 1 043 218 977 |
 | `commander-sigma` |  |
-| `dr-light` |  |
+| `dr-light` | 1 056 996 134 |
 
 
 ## Requesting Credentials

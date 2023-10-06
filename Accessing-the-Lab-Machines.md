@@ -23,7 +23,7 @@ Contact the administrators listed above to gain access to a machine group.  Copy
 
 ## Lab Machine Description
 
-We have several 'classes' of Lab Machine. There are all accessible via their domain names on the csres and cs networks.
+We have several 'classes' of Lab Machine. They are all accessible via their domain names on the csres and cs networks.
 
 | BWI-managed Host | Domain name |
 | --- | --- |

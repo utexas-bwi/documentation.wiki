@@ -7,7 +7,7 @@ There are two types of lab machines available: those managed internally by BWI, 
 
 | Management Group | Administrators | Users |
 | --- | --- | --- |
-| BWI | Corrie Van Sice, Justin Hart | BWI, LARG, LWR, FRI |
+| BWI | Nikunj Parmar, Corrie Van Sice, Justin Hart | BWI, LARG, LWR, FRI |
 | CS | help@cs.utexas.edu | LARG |
 
 ## Getting Credentials
